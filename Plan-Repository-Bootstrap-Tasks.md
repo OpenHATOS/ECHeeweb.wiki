@@ -181,11 +181,12 @@ Issue form fields: crate (input, required), kind (dropdown: the 7 kinds), platfo
 **Files (wiki clone `https://github.com/OpenHATOS/ECHeeweb.wiki.git`, outside the repo):**
 - Modify: `Home.md`, `_Sidebar.md` (headings: Indexes, Research, Plans)
 - Create: `PRD-Index.md`, `ADR-Index.md`, `RFC-Index.md`
-- Create: `PRD-0001-ECHeeweb-Browser.md` (draft), `ADR-0001-License-MIT-Or-Apache-2.0.md`, `ADR-0002-Pure-Rust-Policy-And-Native-Code-Register.md`, `ADR-0003-Zorva-Integration-Is-Optional-And-Local.md` (all `proposed`; ADR-0001 and ADR-0002 record decisions the maintainer already made, so set them to `accepted` with decision-maker "Kerry Hatcher")
+- Create: `PRD-0001-ECHeeweb-Browser.md` (draft), `ADR-0001-License-MIT-Or-Apache-2.0.md`, `ADR-0002-Pure-Rust-Policy-And-Native-Code-Register.md`, `ADR-0003-Zorva-Integration-Is-Optional-And-Local.md`, `ADR-0004-Engine-Built-From-Servo-Components.md`, `ADR-0005-GUI-Framework-Iced.md`. ADR-0001, ADR-0002, ADR-0004 and ADR-0005 record decisions the maintainer already made: status `accepted`, decision-maker "Kerry Hatcher". ADR-0003: `proposed`.
 - Create: `Research-Rendering-Engine-Options.md`, `Research-Automation-Protocols.md`
 
 - [ ] **Step 1:** Write each page from its template in `docs/templates/`, keeping every section. PRD-0001 requirements are EARS + SHALL with IDs `PRD-0001-R1…`, covering: privacy defaults, developer tools in the UI, API server, MCP server, headless mode, Playwright compatibility, Zorva optional, pure-Rust policy. ADR-0002 Considered Options = spec §4 A/B/C; More Information links the register file and the `native-exception` label. Research pages give current facts with sources (Servo/Stylo/WebRender, Blitz, Taffy, Parley, Vello, Boa vs SpiderMonkey/V8; WebDriver BiDi, CDP, how Playwright connects to each engine, MCP). Each research page states how each option fits the pure-Rust policy.
-- [ ] **Step 2:** Check all text with the `asd-ste100` skill.
-- [ ] **Step 3: Verify** every page is linked from an index, `Home` or `_Sidebar` (`grep -L` over the pages against the three files → no orphans).
-- [ ] **Step 4:** `git pull --rebase && git push`.
-- [ ] **Step 5:** In the repo, update the README link list if needed. Mark `Plan-Repository-Bootstrap` status `implemented`.
+- [ ] **Step 2:** Open two issues with the `native-exception` form: "SpiderMonkey (mozjs) JavaScript engine" (kind `c-source`, C++) and "GStreamer media framework" (kind `system-lib`). Link both from ADR-0002 and ADR-0004. Do not add register entries yet; they go in with the dependency.
+- [ ] **Step 3:** Check all text with the `asd-ste100` skill.
+- [ ] **Step 4: Verify** every page is linked from an index, `Home` or `_Sidebar` (`grep -L` over the pages against the three files → no orphans).
+- [ ] **Step 5:** `git pull --rebase && git push`.
+- [ ] **Step 6:** In the repo, update the README link list if needed. Mark `Plan-Repository-Bootstrap` status `implemented`.

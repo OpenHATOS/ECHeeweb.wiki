@@ -36,9 +36,9 @@ a client-only browser with a strict pure-Rust policy.
 
 **Non-goals**
 
-- Selecting the rendering engine, the JavaScript engine or the GUI toolkit.
-  These are ADRs that the seeded research pages prepare for. They are not
-  decided here.
+- Engine implementation. The engine direction is decided (see §3,
+  "Engine and GUI decisions") and is recorded in ADRs in the wiki seed,
+  but no engine code is part of this bootstrap.
 - Any browser feature code.
 - The Zorva integration protocol. Only its boundary (optional, local only)
   is recorded.
@@ -79,6 +79,22 @@ a client-only browser with a strict pure-Rust policy.
     libraries and the Vulkan/GL loaders, loaded at run time. These are
     present on every desktop install and have no realistic replacement.
     They are listed in the register as `platform-api` so they are visible.
+- **Engine and GUI decisions (maintainer, 2026-12-08):**
+  - Servo is used **as a source of parts** (for example html5ever, Stylo
+    and other Servo crates), not as a whole engine. ECHeeweb assembles
+    its own engine from them and from other Rust crates.
+  - **SpiderMonkey** (JavaScript, through `mozjs`) and **GStreamer**
+    (media) are accepted as **tracked native-code exceptions**. Each gets a
+    `native-exception` issue now. Their register entries are added in the
+    commit that adds the dependency (the check rejects entries for crates
+    that are not in the tree).
+  - The other native parts of Servo (HarfBuzz, FreeType, fontconfig, OTS,
+    ANGLE, aws-lc/ring, SQLite, zstd, jemalloc) are **not** accepted.
+    Use pure-Rust alternatives (for example `harfrust`, `skrifa`/`fontique`,
+    the RustCrypto rustls provider, `ruzstd`).
+  - The graphics stack (`wgpu` and the OS graphics bindings) is acceptable
+    as `platform-api`.
+  - The GUI framework is **iced**.
 - **Zorva:** optional. No feature may require Zorva. Detection is at run
   time and local only.
 - **Git workflow:** commit directly on `main` during early development, as
@@ -328,7 +344,9 @@ AGENTS.md. All numbered documents start as `draft` (PRD) or `proposed`
 | `ADR-0001-License-MIT-Or-Apache-2.0.md` | Why permissive dual license (client only, embeddable crates, compatible with the Rust ecosystem), replacing GPL-2.0 |
 | `ADR-0002-Pure-Rust-Policy-And-Native-Code-Register.md` | The policy, the categories, the TOML register, CI enforcement (options A/B/C from §4) |
 | `ADR-0003-Zorva-Integration-Is-Optional-And-Local.md` | Boundary only: run-time detection, local only, no required dependency |
-| `Research-Rendering-Engine-Options.md` | Servo components (html5ever, Stylo, WebRender), Blitz, Taffy, Parley, Vello, Boa vs. SpiderMonkey/V8, and how each fits the pure-Rust policy |
+| `ADR-0004-Engine-Built-From-Servo-Components.md` | Servo as parts; SpiderMonkey and GStreamer accepted as tracked exceptions; other Servo native parts replaced with Rust crates (accepted) |
+| `ADR-0005-GUI-Framework-Iced.md` | iced for the browser UI (accepted) |
+| `Research-Rendering-Engine-Options.md` | Background for ADR-0004: the native parts of Servo (table from the Servo `Cargo.lock` of 2026-12-08), Servo components, Blitz, Taffy, Parley, Vello, Boa vs. SpiderMonkey/V8, and the pure-Rust replacement for each native part |
 | `Research-Automation-Protocols.md` | WebDriver BiDi, Chrome DevTools Protocol, how Playwright connects to each browser, what a minimum Playwright-compatible subset needs, MCP server shape |
 | `Plan-Repository-Bootstrap.md` | This document |
 
