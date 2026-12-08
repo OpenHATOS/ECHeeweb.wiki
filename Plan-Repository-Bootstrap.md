@@ -95,6 +95,37 @@ a client-only browser with a strict pure-Rust policy.
   - The graphics stack (`wgpu` and the OS graphics bindings) is acceptable
     as `platform-api`.
   - The GUI framework is **iced**.
+- **HATOS is the first-class platform (maintainer, 2026-12-08).** ECHeeweb
+  works on any platform, but [HATOS](https://github.com/OpenHATOS/hatos)
+  is its native platform. The real HATOS target is **modern x86-64
+  desktop hardware**. The Raspberry Pi 3 B was only the first test device.
+  Facts about HATOS today that shape the design:
+  - Userspace is static Rust on musl (`*-unknown-linux-musl`), on a
+    Linux-ABI Rust kernel.
+  - Display is the HATOS Wayland compositor: a small protocol subset
+    (`wl_compositor`, `wl_shm`, `wl_seat`, `xdg_wm_base`), one
+    fullscreen surface per app, shared-memory buffers, no GPU, no popups.
+  - Apps use iced 0.14 with the tiny-skia CPU renderer through the
+    `hatos-ui` Wayland adapter, not winit. The compositor starts only
+    apps in the `hatos-apps` catalog.
+  - TLS uses `rustls` + `rustls-rustcrypto`. MCP uses `rmcp`, loopback only.
+  Consequences for ECHeeweb (all recorded in ADR-0004 and ADR-0006):
+  - **JavaScript engine behind a trait.** SpiderMonkey is the default on
+    all platforms, HATOS included. Boa is a pure-Rust build option.
+  - **CPU rendering is the baseline.** Pages render on the CPU
+    (`vello_cpu` or tiny-skia, decided in ADR-0004). wgpu is an optional
+    accelerated backend where a GPU stack exists. WebRender (OpenGL) is
+    not used.
+  - **Media behind a trait.** HATOS backend uses the HATOS media devices.
+    GStreamer is the backend on other platforms only.
+  - **Platform layer behind a trait.** HATOS backend follows the
+    `hatos-ui` Wayland adapter (shared as a crate from HATOS if possible).
+    winit backend elsewhere. The browser UI draws menus and dialogs inside
+    its own surface.
+  - The iced version follows the HATOS pin.
+  - Work in the HATOS repository (catalog entry, image packaging,
+    compositor protocol additions, x86-64 support) is tracked as issues in
+    HATOS, opened only with maintainer approval.
 - **Zorva:** optional. No feature may require Zorva. Detection is at run
   time and local only.
 - **Git workflow:** commit directly on `main` during early development, as
@@ -193,13 +224,15 @@ How to use this document.
 - **What it is:** a browser; developer tools in the UI; automation (API
   server, MCP server, headless mode, Playwright compatibility); optional
   Zorva integration.
+- **Platforms:** HATOS is the first-class platform; Linux, Windows and
+  macOS are supported.
 - **Who it is for (draft order):** (1) people who want a private, secure
   daily browser, (2) website developers, (3) test and CI/CD engineers.
 - **Guiding principles (draft order):** private and secure by default;
   pure Rust and inspectable; works alone (Zorva optional); powerful for
   developers without weakening the default user's security; open
   standards for automation (WebDriver BiDi, CDP subset) instead of
-  private protocols; cross-platform (Linux, Windows, macOS) as first-class.
+  private protocols; HATOS first, and works on Linux, Windows and macOS.
 - **Non-goals:** a Chromium or Firefox fork; an ad or data business model;
   hidden automation or remote control; features that need a hosted service.
 - **Sustainability:** no paid-only features (text marked for maintainer
@@ -322,7 +355,8 @@ fails if the generated file differs from the committed one.
   --check`, `cargo clippy --workspace --all-targets -- -D warnings`,
   `cargo test --workspace`, `cargo deny check`, `cargo xtask
   native-check`, `cargo xtask native-report` + `git diff --exit-code`.
-  Matrix on Linux, Windows and macOS for build, clippy and test. Pin
+  Matrix on Linux, Windows and macOS for build, clippy and test, plus a
+  build of `x86_64-unknown-linux-musl` (the HATOS target). Pin
   third-party actions by SHA, as Zorva does.
 - `deny.toml` license allowlist: MIT, Apache-2.0, Apache-2.0 WITH
   LLVM-exception, BSD-2-Clause, BSD-3-Clause, ISC, Zlib, Unicode-3.0,
@@ -346,6 +380,7 @@ AGENTS.md. All numbered documents start as `draft` (PRD) or `proposed`
 | `ADR-0003-Zorva-Integration-Is-Optional-And-Local.md` | Boundary only: run-time detection, local only, no required dependency |
 | `ADR-0004-Engine-Built-From-Servo-Components.md` | Servo as parts; SpiderMonkey and GStreamer accepted as tracked exceptions; other Servo native parts replaced with Rust crates (accepted) |
 | `ADR-0005-GUI-Framework-Iced.md` | iced for the browser UI (accepted) |
+| `ADR-0006-HATOS-Is-The-First-Class-Platform.md` | HATOS first (x86-64 desktop), the platform, rendering, media and JS-engine traits, list of HATOS-side issues to open (accepted) |
 | `Research-Rendering-Engine-Options.md` | Background for ADR-0004: the native parts of Servo (table from the Servo `Cargo.lock` of 2026-12-08), Servo components, Blitz, Taffy, Parley, Vello, Boa vs. SpiderMonkey/V8, and the pure-Rust replacement for each native part |
 | `Research-Automation-Protocols.md` | WebDriver BiDi, Chrome DevTools Protocol, how Playwright connects to each browser, what a minimum Playwright-compatible subset needs, MCP server shape |
 | `Plan-Repository-Bootstrap.md` | This document |
@@ -367,7 +402,7 @@ Commit on `main` after each step. Push when all local checks pass.
 
 - License copyright holder: "The ECHeeweb contributors", as in Zorva.
 - MPL-2.0 dependencies are allowed (needed for Servo/Stylo crates).
-- Target platforms for CI: Linux, Windows, macOS.
+- Target platforms for CI: Linux, Windows, macOS, and a musl build for HATOS. `aarch64-unknown-linux-musl` stays in the supported list because current HATOS images are ARM64.
 - Draft priority of audiences in MISSION.md: private daily users first,
   then website developers, then test/CI engineers.
 - Automation endpoints off by default, loopback only, token required.

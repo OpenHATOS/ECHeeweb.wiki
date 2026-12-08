@@ -16,7 +16,7 @@
 - Docs content `web/src/content/`: CC BY 4.0. Site code: MIT.
 - Pure-Rust rule scope: only what ships (browser binaries + runtime dependency graph, every supported target). Tooling, tests, build- and dev-dependencies are out of scope, but native code there is listed as `tooling`.
 - Register kinds: `c-source | asm | system-lib | platform-api | ffi | subprocess | tooling`. `issue` is required except for `platform-api` and `tooling`.
-- Supported targets: `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-pc-windows-msvc`, `aarch64-pc-windows-msvc`, `x86_64-apple-darwin`, `aarch64-apple-darwin`.
+- Supported targets (HATOS first): `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-pc-windows-msvc`, `aarch64-pc-windows-msvc`, `x86_64-apple-darwin`, `aarch64-apple-darwin`.
 - Native build signals: `links` key; build-dependency on `cc`, `cmake`, `bindgen`, `pkg-config`, `vcpkg`, `system-deps`, `autotools`; name ends in `-sys`.
 - Docs site base `/ECHeeweb`, site `https://openhatos.github.io`. GitHub Pages already enabled (workflow build).
 - Wiki text: ASD-STE100. Requirements: EARS + BCP 14 (SHALL in requirements). ADRs: full MADR 4 template.
@@ -62,7 +62,7 @@
 **Files:**
 - Create: `AGENTS.md`
 
-- [ ] **Step 1:** Write AGENTS.md from `../zorva/AGENTS.md` with the changes in spec §6.1: the five rules, the layout table (`crates/`, `xtask/`, `web/`, `docs/`, `native-exceptions.toml`), ECHeeweb wiki URLs, the list of security-sensitive code. Rule 1 states the scope ("only what ships") and the platform-api list from spec §3 word for word in meaning. Add: "Adding a native dependency: add the register entry, open a `native-exception` issue with the issue form, put the issue URL in the entry, run `cargo xtask native-report`, in the same commit."
+- [ ] **Step 1:** Write AGENTS.md from `../zorva/AGENTS.md` with the changes in spec §6.1: the five rules, the layout table (`crates/`, `xtask/`, `web/`, `docs/`, `native-exceptions.toml`), ECHeeweb wiki URLs, the list of security-sensitive code. Add a rule 6: "HATOS is the first-class platform. A feature must work on HATOS (x86-64 desktop) first. Do not add a dependency that cannot build for `x86_64-unknown-linux-musl`, and do not assume a GPU." Rule 1 states the scope ("only what ships") and the platform-api list from spec §3 word for word in meaning. Add: "Adding a native dependency: add the register entry, open a `native-exception` issue with the issue form, put the issue URL in the entry, run `cargo xtask native-report`, in the same commit."
 - [ ] **Step 2: Verify** `grep -n "AGPL\|server/\|client/\|/zorva" AGENTS.md` → no output.
 - [ ] **Step 3: Commit** `git commit -m "Add guidance for contributors and AI agents"`
 
@@ -157,6 +157,7 @@
 - `lint` (ubuntu): `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo xtask native-check`, `cargo xtask native-report --check`.
 - `deny` (ubuntu): `EmbarkStudios/cargo-deny-action` pinned by SHA.
 - `test` (matrix ubuntu-latest, windows-latest, macos-latest): `cargo test --workspace`.
+- `hatos` (ubuntu): `rustup target add x86_64-unknown-linux-musl`, `cargo build --workspace --exclude xtask --target x86_64-unknown-linux-musl`.
 - Pin every action by full SHA with a version comment, as in Zorva. Use `dtolnay/rust-toolchain` or the `rust-toolchain.toml` file. Set `persist-credentials: false` on checkout.
 
 Issue form fields: crate (input, required), kind (dropdown: the 7 kinds), platforms (input), why no pure-Rust option (textarea, required), replacement candidates (textarea). Label `native-exception` applied automatically.
@@ -181,7 +182,7 @@ Issue form fields: crate (input, required), kind (dropdown: the 7 kinds), platfo
 **Files (wiki clone `https://github.com/OpenHATOS/ECHeeweb.wiki.git`, outside the repo):**
 - Modify: `Home.md`, `_Sidebar.md` (headings: Indexes, Research, Plans)
 - Create: `PRD-Index.md`, `ADR-Index.md`, `RFC-Index.md`
-- Create: `PRD-0001-ECHeeweb-Browser.md` (draft), `ADR-0001-License-MIT-Or-Apache-2.0.md`, `ADR-0002-Pure-Rust-Policy-And-Native-Code-Register.md`, `ADR-0003-Zorva-Integration-Is-Optional-And-Local.md`, `ADR-0004-Engine-Built-From-Servo-Components.md`, `ADR-0005-GUI-Framework-Iced.md`. ADR-0001, ADR-0002, ADR-0004 and ADR-0005 record decisions the maintainer already made: status `accepted`, decision-maker "Kerry Hatcher". ADR-0003: `proposed`.
+- Create: `PRD-0001-ECHeeweb-Browser.md` (draft), `ADR-0001-License-MIT-Or-Apache-2.0.md`, `ADR-0002-Pure-Rust-Policy-And-Native-Code-Register.md`, `ADR-0003-Zorva-Integration-Is-Optional-And-Local.md`, `ADR-0004-Engine-Built-From-Servo-Components.md`, `ADR-0005-GUI-Framework-Iced.md`, `ADR-0006-HATOS-Is-The-First-Class-Platform.md`. ADR-0001, ADR-0002, ADR-0004, ADR-0005 and ADR-0006 record decisions the maintainer already made: status `accepted`, decision-maker "Kerry Hatcher". ADR-0003: `proposed`.
 - Create: `Research-Rendering-Engine-Options.md`, `Research-Automation-Protocols.md`
 
 - [ ] **Step 1:** Write each page from its template in `docs/templates/`, keeping every section. PRD-0001 requirements are EARS + SHALL with IDs `PRD-0001-R1…`, covering: privacy defaults, developer tools in the UI, API server, MCP server, headless mode, Playwright compatibility, Zorva optional, pure-Rust policy. ADR-0002 Considered Options = spec §4 A/B/C; More Information links the register file and the `native-exception` label. Research pages give current facts with sources (Servo/Stylo/WebRender, Blitz, Taffy, Parley, Vello, Boa vs SpiderMonkey/V8; WebDriver BiDi, CDP, how Playwright connects to each engine, MCP). Each research page states how each option fits the pure-Rust policy.
