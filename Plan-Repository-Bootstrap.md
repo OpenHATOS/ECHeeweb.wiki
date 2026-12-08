@@ -1,6 +1,6 @@
 # Plan: Repository Bootstrap (patterned on Zorva)
 
-- **Status:** draft
+- **Status:** implemented
 - **Date:** 2026-12-08
 - **Scope:** the structure, rules and documentation of the ECHeeweb repository and wiki. No browser code.
 
