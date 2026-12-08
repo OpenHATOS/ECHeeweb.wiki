@@ -1,6 +1,17 @@
 # ECHeeweb wiki
 
-This wiki holds the design documents, research and plans for ECHeeweb.
+This wiki holds the design documents, research and plans for ECHeeweb. ECHeeweb is a free, open-source, private web browser written in Rust. The code is in the [repository](https://github.com/OpenHATOS/ECHeeweb).
+
+## Indexes
+
+- [PRD-Index](PRD-Index): product requirements documents.
+- [ADR-Index](ADR-Index): architecture decision records.
+- [RFC-Index](RFC-Index): design proposals.
+
+## Research
+
+- [Research-Rendering-Engine-Options](Research-Rendering-Engine-Options): the native parts of Servo, the engine parts and the JavaScript engines, with a pure-Rust replacement for each native part.
+- [Research-Automation-Protocols](Research-Automation-Protocols): WebDriver BiDi, the Chrome DevTools Protocol, Playwright and MCP.
 
 ## Plans
 
