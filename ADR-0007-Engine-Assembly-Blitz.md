@@ -1,6 +1,6 @@
 # ADR-0007: Use Blitz as the engine assembly for the headless MVP
 
-- **Status:** proposed
+- **Status:** accepted
 - **Date:** 2026-12-10
 - **Decision-makers:** Kerry Hatcher
 - **Consulted:** none

@@ -147,5 +147,5 @@ described in [Plan-Repository-Bootstrap](Plan-Repository-Bootstrap).
 ## 12. Open questions
 
 - Which Playwright version is the first compatibility target? Owner: Kerry Hatcher.
-- Which CPU renderer is used, vello_cpu or tiny-skia? Owner: Kerry Hatcher.
+- Closed: the CPU renderer is `vello_cpu`. See [ADR-0008](ADR-0008-CPU-Rasterizer-Vello-Cpu).
 - Who reviews this PRD before it is approved? Owner: Kerry Hatcher.

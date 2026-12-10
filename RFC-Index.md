@@ -7,4 +7,4 @@ See `docs/templates/RFC-Template.md` in the repository.
 
 | Number | Title | Status | Summary |
 |--------|-------|--------|---------|
-| [RFC-0001](RFC-0001-Headless-Engine-Architecture) | Headless engine architecture | draft | Eight crates, dependency rules, one thread for each browsing context, one network path. |
+| [RFC-0001](RFC-0001-Headless-Engine-Architecture) | Headless engine architecture | accepted | Eight crates, dependency rules, one thread for each browsing context, one network path. |

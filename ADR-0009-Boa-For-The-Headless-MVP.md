@@ -1,6 +1,6 @@
 # ADR-0009: Use Boa as the JavaScript engine of the headless MVP
 
-- **Status:** proposed
+- **Status:** accepted
 - **Date:** 2026-12-10
 - **Decision-makers:** Kerry Hatcher
 - **Consulted:** none

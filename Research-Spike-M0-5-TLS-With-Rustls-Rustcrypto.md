@@ -12,7 +12,7 @@ This page gives the result of spike M0.5. The spike connects with TLS to the top
 - 68 domains completed a TLS handshake and returned an HTTP status. 64 used TLS 1.3, and 4 used TLS 1.2.
 - 4 domains failed the certificate check: one expired certificate and three wrong names. The check is correct for each one.
 - 28 domains had no web server: 22 have no address, and 6 did not accept a connection. Most are CDN, DNS or other infrastructure names.
-- Two problems are not in the provider: the `webpki-roots` license fails `cargo deny`, and `native-check` reports `ring`, which is not in the build. Section 6 gives the details.
+- Two problems are not in the provider: the `webpki-roots` license failed `cargo deny` (now in the allowlist), and `native-check` reports `ring`, which is not in the build. Section 6 gives the details.
 
 ## 2. Decision about the provider risk
 
@@ -89,17 +89,17 @@ The spike does not test HTTP/2, client certificates or session resumption.
 
 1. **No provider failure.** Each server that has a valid certificate completed the handshake.
 2. **No post-quantum key exchange.** Chrome and Firefox offer `X25519MLKEM768`. The provider does not have it, so the servers selected `X25519`. This is a gap for the privacy of recorded traffic, not for compatibility.
-3. **The root store license fails `cargo deny`.** `webpki-roots` has the license `CDLA-Permissive-2.0`. This license is not in the allowlist of `deny.toml`. HATOS uses `webpki-roots` and lists its license in its README. The options are:
+3. **The root store license failed `cargo deny`.** `webpki-roots` has the license `CDLA-Permissive-2.0`. At the time of the spike, this license was not in the allowlist of `deny.toml`. HATOS uses `webpki-roots` and lists its license in its README. The options are:
    - Add `CDLA-Permissive-2.0` to `deny.toml`, as an exception for `webpki-roots` only. It is a permissive license for data, and the crate holds only the Mozilla root certificates.
    - Read the root store of the operating system with `rustls-native-certs`. HATOS can have no root store, so this option is not sufficient alone.
-   The maintainer must make this decision, because it changes the license policy.
+   **Decision (2026-12-10):** the maintainer added `CDLA-Permissive-2.0` to the allowlist of `deny.toml` for all crates. ECHeeweb uses `webpki-roots`.
 4. **A false result in `native-check`.** The check reports `ring` 0.17.14 in the shipped graph on all eight targets, and `windows-sys` 0.52.0 on one target. `ring` is not built and not linked: `cargo tree -i ring` finds no path, the build output has no `ring` folder, and the binary has no `ring_core` symbol. The cause is the weak feature `ring?/alloc` of `rustls-webpki`. A weak feature puts the optional dependency in `Cargo.lock` and in the resolve of `cargo metadata`, but Cargo does not build it. The check must not trust the `cargo metadata` resolve for optional dependencies. Task M1.1 fixes the check.
 5. **The `rustls` default features are dangerous.** The default features of `rustls` include `aws-lc-rs`, which is C code. Each crate must turn off the default features of `rustls`. The check of task M1.1 catches `aws-lc-sys` if a crate forgets.
 
 ## 7. Effect on the plan
 
 - Task M1.2 uses `rustls` with `default-features = false` and `rustls-rustcrypto` `=0.1.0-pre.0`, as in this spike.
-- The maintainer decides the root store license (finding 3) before task M1.2.
+- Task M1.2 uses `webpki-roots` for the root store (finding 3).
 - Task M1.1 changes `native-check`, so that it checks only the packages that Cargo builds. The fix of spike M0.1 is part of the same change.
 - Task M5.7 puts the provider risk of section 2 in the release notes.
 

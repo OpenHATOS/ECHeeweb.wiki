@@ -1,6 +1,6 @@
 # ADR-0008: Use vello_cpu as the CPU rasterizer
 
-- **Status:** proposed
+- **Status:** accepted
 - **Date:** 2026-12-10
 - **Decision-makers:** Kerry Hatcher
 - **Consulted:** none
@@ -72,6 +72,6 @@ A Rust port of a subset of Skia. Linebender maintains it now. License: BSD-3-Cla
 
 * Spike results: [Research-Spike-M0-2-Blitz-And-CPU-Rasterizers](Research-Spike-M0-2-Blitz-And-CPU-Rasterizers).
 * The spike measured one page on one host. M5 measures again with more pages on HATOS hardware. If `vello_cpu` is slower there, write a new ADR.
-* This ADR closes the open question about the CPU renderer in [PRD-0001](PRD-0001-ECHeeweb-Browser) when it is `accepted`.
+* This ADR closes the open question about the CPU renderer in [PRD-0001](PRD-0001-ECHeeweb-Browser).
 * Plan: [Plan-Headless-MVP](Plan-Headless-MVP), task M0.4.
 * Related: [ADR-0005](ADR-0005-GUI-Framework-Iced) (the iced CPU renderer on HATOS), [ADR-0006](ADR-0006-HATOS-Is-The-First-Class-Platform), [ADR-0007](ADR-0007-Engine-Assembly-Blitz).

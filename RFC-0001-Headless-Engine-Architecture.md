@@ -1,9 +1,9 @@
 # RFC-0001: Headless engine architecture
 
-- **Status:** draft
+- **Status:** accepted
 - **Date:** 2026-12-10
 - **Authors:** Kerry Hatcher (draft written by Claude)
-- **Reviewers:** none yet
+- **Reviewers:** Kerry Hatcher
 - **PRD:** [PRD-0001](PRD-0001-ECHeeweb-Browser)
 - **Target milestones:** [Plan-Headless-MVP](Plan-Headless-MVP), M1 to M4
 - **Tracking issues:** none yet
@@ -97,7 +97,7 @@ Without `--remote-debugging-port` or `--mcp-stdio`, no automation endpoint start
 | `echeeweb` | The binary: CLI flags, the `tokio` runtime, start and stop, exit codes. | all other crates, `clap` |
 | `echeeweb-engine` | The `Browser` command API, browsing contexts, page threads, the page event loop, navigation and history, the adapter from Blitz `NetProvider` to `echeeweb-net`, the `DomHost` implementation over the Blitz DOM. | `blitz-dom`, `blitz-html`, `blitz-paint`, `blitz-traits`, `echeeweb-js`, `echeeweb-net`, `echeeweb-paint`, `echeeweb-fonts` |
 | `echeeweb-js` | The `JsEngine` trait, the `DomHost` trait, the Boa backend, the DOM bindings, timers, `console` and the job queue. | `boa_engine`, `boa_gc` |
-| `echeeweb-net` | HTTP/1.1 and HTTP/2 client, TLS, redirects, compression, the cookie jar, the blocklist, and the network event stream. | `hyper`, `rustls`, `rustls-rustcrypto`, a root store (see section 13) |
+| `echeeweb-net` | HTTP/1.1 and HTTP/2 client, TLS, redirects, compression, the cookie jar, the blocklist, and the network event stream. | `hyper`, `rustls`, `rustls-rustcrypto`, `webpki-roots` (the Mozilla root certificates) |
 | `echeeweb-paint` | The `Rasterizer` trait, the `vello_cpu` backend, the `tiny-skia` test backend, the `Surface` trait with the headless backend, PNG output. | `anyrender`, `anyrender_vello_cpu`, `anyrender_tiny_skia` (test feature), `png` |
 | `echeeweb-fonts` | The `FontSource` trait, the fonts in the binary, the CSS name aliases, the script fallback and the generic families. | `fontique` (through `parley`), `miniz_oxide` |
 | `echeeweb-bidi` | The WebDriver BiDi server on a loopback WebSocket, with the token check. | `echeeweb-engine`, `tokio-tungstenite` or equivalent, `serde_json` |
@@ -216,7 +216,7 @@ The headings of this section come from the RFC template. They name the guiding p
 - **Client without a server:** ECHeeweb has no server part. The binary works alone, with no account and no hosted service (principle 3, "Works alone"). Zorva is not used.
 - **Self-hosting:** Not applicable. The design has no server to host. The automation servers run in the same process, on loopback or on stdio.
 - **Transparency to the device user:** The automation endpoints start only with a flag, and the binary prints their address and token to stderr (principles 1 and 5). Blocked requests show in the network events.
-- **License zone:** All eight crates are MIT OR Apache-2.0. The dependencies pass `cargo deny`, except `webpki-roots` (section 13). The fonts keep their own licenses (spike M0.3).
+- **License zone:** All eight crates are MIT OR Apache-2.0. The dependencies pass `cargo deny`. The license `CDLA-Permissive-2.0` of `webpki-roots` is in the allowlist of `deny.toml`. The fonts keep their own licenses (spike M0.3).
 
 ## 8. Security and privacy
 
@@ -267,7 +267,6 @@ The headings of this section come from the RFC template. They name the guiding p
 
 ## 13. Unresolved questions
 
-- The root store: `webpki-roots` has the license `CDLA-Permissive-2.0`, which is not in `deny.toml`. The maintainer decides before task M1.2.
 - The time limit of a script: Boa has no limit for time. Is a check of an atomic flag in the loop and call limits of Boa sufficient, or does the engine need a change in Boa?
 - The ICU4X pins of Boa 0.22 (ADR-0009): the change must come from upstream before task M2.1.
 - The WebSocket crate of `echeeweb-bidi` and its dependency tree. RFC-0003 selects it.
