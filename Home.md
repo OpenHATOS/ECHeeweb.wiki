@@ -12,6 +12,7 @@ This wiki holds the design documents, research and plans for ECHeeweb. ECHeeweb 
 
 - [Research-Rendering-Engine-Options](Research-Rendering-Engine-Options): the native parts of Servo, the engine parts and the JavaScript engines, with a pure-Rust replacement for each native part.
 - [Research-Automation-Protocols](Research-Automation-Protocols): WebDriver BiDi, the Chrome DevTools Protocol, Playwright and MCP.
+- [Research-Spike-M0-1-Engine-Parts-On-Musl](Research-Spike-M0-1-Engine-Parts-On-Musl): html5ever, Stylo and Taffy build into one static musl binary with no native code.
 
 ## Plans
 

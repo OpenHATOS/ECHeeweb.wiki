@@ -10,6 +10,7 @@
 
 - [Rendering engine options](Research-Rendering-Engine-Options)
 - [Automation protocols](Research-Automation-Protocols)
+- [Spike M0.1: engine parts on musl](Research-Spike-M0-1-Engine-Parts-On-Musl)
 
 **Plans**
 
