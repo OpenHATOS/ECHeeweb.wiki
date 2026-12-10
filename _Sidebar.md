@@ -13,6 +13,7 @@
 - [Spike M0.1: engine parts on musl](Research-Spike-M0-1-Engine-Parts-On-Musl)
 - [Spike M0.2 and M0.4: Blitz and CPU rasterizers](Research-Spike-M0-2-Blitz-And-CPU-Rasterizers)
 - [Spike M0.3: fonts without fontconfig](Research-Spike-M0-3-Fonts-Without-Fontconfig)
+- [Spike M0.5: TLS with rustls-rustcrypto](Research-Spike-M0-5-TLS-With-Rustls-Rustcrypto)
 
 **Plans**
 
