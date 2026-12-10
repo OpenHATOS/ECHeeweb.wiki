@@ -12,3 +12,4 @@ Every architecture decision record (ADR), in number order.
 | [ADR-0006](ADR-0006-HATOS-Is-The-First-Class-Platform) | HATOS is the first-class platform | accepted | HATOS on x86-64 desktop hardware comes first. Engine services are behind traits. |
 | [ADR-0007](ADR-0007-Engine-Assembly-Blitz) | Use Blitz as the engine assembly for the headless MVP | proposed | Blitz 0.3 with `system-fonts` and `accessibility` off. Only `echeeweb-engine` uses its types. |
 | [ADR-0008](ADR-0008-CPU-Rasterizer-Vello-Cpu) | Use vello_cpu as the CPU rasterizer | proposed | `vello_cpu` through `anyrender`. `tiny-skia` stays as a second backend for tests. |
+| [ADR-0009](ADR-0009-Boa-For-The-Headless-MVP) | Use Boa as the JavaScript engine of the headless MVP | proposed | Boa 0.22 behind `JsEngine`, for the MVP only. SpiderMonkey stays the desktop default of ADR-0006. |

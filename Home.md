@@ -16,6 +16,7 @@ This wiki holds the design documents, research and plans for ECHeeweb. ECHeeweb 
 - [Research-Spike-M0-2-Blitz-And-CPU-Rasterizers](Research-Spike-M0-2-Blitz-And-CPU-Rasterizers): Blitz paints a test page on static musl with no native code. It compares `vello_cpu` and `tiny-skia`.
 - [Research-Spike-M0-3-Fonts-Without-Fontconfig](Research-Spike-M0-3-Fonts-Without-Fontconfig): the font set for the binary, its licenses, and font loading with no fontconfig.
 - [Research-Spike-M0-5-TLS-With-Rustls-Rustcrypto](Research-Spike-M0-5-TLS-With-Rustls-Rustcrypto): TLS handshakes to the Tranco top 100 with the pure-Rust provider, and the provider risk.
+- [Research-Spike-M0-6-Boa-DOM-Bindings](Research-Spike-M0-6-Boa-DOM-Bindings): Boa bindings for `querySelector` and `textContent` on a Blitz DOM, and the ICU4X conflict.
 
 ## Plans
 
