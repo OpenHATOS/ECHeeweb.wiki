@@ -23,3 +23,4 @@ This wiki holds the design documents, research and plans for ECHeeweb. ECHeeweb 
 - [Plan-Repository-Bootstrap](Plan-Repository-Bootstrap): the structure, rules and documentation of the repository and wiki.
 - [Plan-Repository-Bootstrap-Tasks](Plan-Repository-Bootstrap-Tasks): the task-by-task implementation plan for the bootstrap.
 - [Plan-Headless-MVP](Plan-Headless-MVP): the milestones to the first headless browser for x86-64, with Boa, WebDriver BiDi and MCP.
+- [Milestones and issues](https://github.com/OpenHATOS/ECHeeweb/milestones): the GitHub milestones M0 to M5, with one issue for each task.
