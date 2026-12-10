@@ -106,7 +106,7 @@ The bindings of task M0.6 need a DOM that a program can change. Blitz has these 
 - [ADR-0007](ADR-0007-Engine-Assembly-Blitz) proposes Blitz as the engine assembly, with `system-fonts` and `accessibility` off.
 - [ADR-0008](ADR-0008-CPU-Rasterizer-Vello-Cpu) proposes `vello_cpu` as the CPU rasterizer, with `tiny-skia` as the fallback through `anyrender`.
 - Task M1.1 adds a check that fails if `yeslogic-fontconfig-sys` comes into the shipped graph.
-- Task M0.3 must give a font set that is smaller than 2.2 MB, or the binary size must be accepted.
+- Task M0.3 selects the font set. Its result is approximately 3.1 MB with compression (see [Research-Spike-M0-3-Fonts-Without-Fontconfig](Research-Spike-M0-3-Fonts-Without-Fontconfig)).
 - Blitz 0.3 is a beta release. Lock the exact version with `=0.3.0-beta.7`. Renovate updates must not change it without a review.
 
 ## 9. Spike code
