@@ -83,6 +83,10 @@ Both images show all parts of the test page correctly: the gradients, the shadow
 | Pixels with a difference of more than 32 in a channel | 3 147 (0.66%) |
 | Largest difference in a channel | 235 |
 
+![Test page painted with vello_cpu](spikes/M0-2-vello-cpu.png)
+
+![Test page painted with tiny-skia](spikes/M0-2-tiny-skia.png)
+
 Almost all differences are at the edges of shapes and glyphs. The two rasterizers use different anti-alias methods. A person cannot see a difference between the two images at normal size.
 
 Note: the output of the two renderers is premultiplied RGBA. The PNG format uses straight alpha. The test page has an opaque background, so the spike images are correct. The product code must convert the pixels before it writes a PNG with transparent areas.

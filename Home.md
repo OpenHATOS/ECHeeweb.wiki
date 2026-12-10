@@ -14,6 +14,7 @@ This wiki holds the design documents, research and plans for ECHeeweb. ECHeeweb 
 - [Research-Automation-Protocols](Research-Automation-Protocols): WebDriver BiDi, the Chrome DevTools Protocol, Playwright and MCP.
 - [Research-Spike-M0-1-Engine-Parts-On-Musl](Research-Spike-M0-1-Engine-Parts-On-Musl): html5ever, Stylo and Taffy build into one static musl binary with no native code.
 - [Research-Spike-M0-2-Blitz-And-CPU-Rasterizers](Research-Spike-M0-2-Blitz-And-CPU-Rasterizers): Blitz paints a test page on static musl with no native code. It compares `vello_cpu` and `tiny-skia`.
+- [Research-Spike-M0-3-Fonts-Without-Fontconfig](Research-Spike-M0-3-Fonts-Without-Fontconfig): the font set for the binary, its licenses, and font loading with no fontconfig.
 
 ## Plans
 
