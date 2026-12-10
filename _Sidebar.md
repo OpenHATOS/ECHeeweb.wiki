@@ -11,6 +11,7 @@
 - [Rendering engine options](Research-Rendering-Engine-Options)
 - [Automation protocols](Research-Automation-Protocols)
 - [Spike M0.1: engine parts on musl](Research-Spike-M0-1-Engine-Parts-On-Musl)
+- [Spike M0.2 and M0.4: Blitz and CPU rasterizers](Research-Spike-M0-2-Blitz-And-CPU-Rasterizers)
 
 **Plans**
 

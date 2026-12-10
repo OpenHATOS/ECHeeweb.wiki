@@ -10,3 +10,5 @@ Every architecture decision record (ADR), in number order.
 | [ADR-0004](ADR-0004-Engine-Built-From-Servo-Components) | Build the engine from Servo components | accepted | Servo is a source of parts. SpiderMonkey and GStreamer are tracked exceptions. Other native parts are replaced. |
 | [ADR-0005](ADR-0005-GUI-Framework-Iced) | Use iced for the browser user interface | accepted | iced, with the CPU renderer on HATOS. |
 | [ADR-0006](ADR-0006-HATOS-Is-The-First-Class-Platform) | HATOS is the first-class platform | accepted | HATOS on x86-64 desktop hardware comes first. Engine services are behind traits. |
+| [ADR-0007](ADR-0007-Engine-Assembly-Blitz) | Use Blitz as the engine assembly for the headless MVP | proposed | Blitz 0.3 with `system-fonts` and `accessibility` off. Only `echeeweb-engine` uses its types. |
+| [ADR-0008](ADR-0008-CPU-Rasterizer-Vello-Cpu) | Use vello_cpu as the CPU rasterizer | proposed | `vello_cpu` through `anyrender`. `tiny-skia` stays as a second backend for tests. |
