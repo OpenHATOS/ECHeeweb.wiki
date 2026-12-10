@@ -15,3 +15,4 @@
 
 - [Repository bootstrap](Plan-Repository-Bootstrap)
 - [Bootstrap tasks](Plan-Repository-Bootstrap-Tasks)
+- [Headless MVP](Plan-Headless-MVP)
