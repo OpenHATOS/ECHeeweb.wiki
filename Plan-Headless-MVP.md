@@ -1,6 +1,6 @@
 # Plan: Headless MVP on x86-64
 
-- **Status:** draft
+- **Status:** accepted
 - **Date:** 2026-12-10
 - **Owner:** Kerry Hatcher (maintainer)
 - **Related:** [PRD-0001](PRD-0001-ECHeeweb-Browser), [ADR-0002](ADR-0002-Pure-Rust-Policy-And-Native-Code-Register), [ADR-0004](ADR-0004-Engine-Built-From-Servo-Components), [ADR-0006](ADR-0006-HATOS-Is-The-First-Class-Platform), [Research-Rendering-Engine-Options](Research-Rendering-Engine-Options), [Research-Automation-Protocols](Research-Automation-Protocols)
@@ -111,6 +111,25 @@ The MVP uses `tokio` for network and protocol I/O. The page event loop runs on o
 ## 5. Milestones
 
 Each milestone ends with a release on GitHub of a static binary for `x86_64-unknown-linux-musl`. Each task gives a size: S (days), M (one to two weeks) or L (more than two weeks). The plan has no dates.
+
+### Progress
+
+The milestones are on GitHub: [M0](https://github.com/OpenHATOS/ECHeeweb/milestone/1), [M1](https://github.com/OpenHATOS/ECHeeweb/milestone/2), [M2](https://github.com/OpenHATOS/ECHeeweb/milestone/3), [M3](https://github.com/OpenHATOS/ECHeeweb/milestone/4), [M4](https://github.com/OpenHATOS/ECHeeweb/milestone/5) and [M5](https://github.com/OpenHATOS/ECHeeweb/milestone/6). Each task has one issue. The table shows the state on 2026-12-10.
+
+| Milestone | State | Done | Open |
+|---|---|---|---|
+| M0 | Done | All 7 tasks. ADR-0007, ADR-0008, ADR-0009, ADR-0010 and RFC-0001 are accepted. | None |
+| M1 | In progress | M1.1, M1.2 and M1.3. The net crate has no zstd (see below). | M1.2a, M1.4 to M1.7 |
+| M2 | Not started | None | M2.1 to M2.7 |
+| M3 | Not started | None | M3.1 to M3.9 |
+| M4 | Not started | None | M4.1 to M4.4 |
+| M5 | Not started | None | M5.1 to M5.7 |
+
+Issue numbers: M0 tasks are #29 to #35. M1 tasks are #36 to #43. M2 tasks are #44 to #50. M3 tasks are #51 to #59. M4 tasks are #60 to #63. M5 tasks are #64 to #70.
+
+**Gap in M1.2.** The plan asks for `zstd` content decoding with `ruzstd`. The `echeeweb-net` crate decodes `gzip`, `deflate` and `br` only. The work is tracked as M1.2a, issue #38.
+
+**Pull requests.** PR #28 (brotli 9) is open and its checks pass. PR #27 (a windowed MVP) needs to conform to RFC-0001 before it merges. The work is tracked in issue #71.
 
 ### M0: Spikes and design
 
@@ -245,6 +264,7 @@ Questions for RFC-0004:
 | ADR-0007 | M0 | Engine assembly: Blitz, or our own assembly from Servo crates. |
 | ADR-0008 | M0 | CPU rasterizer: `vello_cpu` or `tiny-skia`. |
 | ADR-0009 | M0 | Boa is the JavaScript engine for the headless MVP. It changes the default of ADR-0006 for the MVP only. |
+| ADR-0010 | M0 | Vendor the third-party crates that ECHeeweb must change: the Boa crates, with relaxed ICU4X pins. |
 | RFC-0001 | M0 | Headless engine architecture. |
 | RFC-0002 | M2 | DOM bindings for Boa. |
 | RFC-0003 | M3 | WebDriver BiDi subset, transport and token. |
@@ -277,5 +297,5 @@ Use the next free number when each document is written. The numbers above are th
 
 - The exact crate names and module layout. RFC-0001 sets them.
 - The pixel tolerance for the reference images.
-- The source of the blocklist, after a license check.
+- The source of the blocklist, after a license check. Done in M1.3: the list is written for ECHeeweb, and a larger permissive list is planned after the MVP.
 - The CI layout for the WPT subsets.
