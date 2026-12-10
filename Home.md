@@ -19,6 +19,7 @@ This wiki holds the design documents, research and plans for ECHeeweb. ECHeeweb 
 - [Research-Spike-M0-6-Boa-DOM-Bindings](Research-Spike-M0-6-Boa-DOM-Bindings): Boa bindings for `querySelector` and `textContent` on a Blitz DOM, and the ICU4X conflict.
 
 ## Plans
+- [Boacam implementation plan](Plan-Boacam) describes the Rust engine rewrite and its characterization tests.
 
 - [Plan-Repository-Bootstrap](Plan-Repository-Bootstrap): the structure, rules and documentation of the repository and wiki.
 - [Plan-Repository-Bootstrap-Tasks](Plan-Repository-Bootstrap-Tasks): the task-by-task implementation plan for the bootstrap.

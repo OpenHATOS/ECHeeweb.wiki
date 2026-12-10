@@ -1,0 +1,112 @@
+# Boacam implementation plan
+
+- **Status:** Draft
+- **Code baseline:** ECHeeweb `0311d43`
+- **Reference revisions:** V8 `9e832d3257cc08541af52482ed76cfe979d9a759` and SpiderMonkey `da311f31184c0e963c201dc03b40e4be946ae31e`
+
+Boacam is a proposed Rust implementation of the JavaScript engine and its browser host interfaces. The development work starts with characterization tests. The engines and browsers named below give reference observations for those tests.
+
+The end state includes ECMAScript, the WebAssembly JavaScript interface, and the browser APIs necessary for the compatibility target. The reference browsers are Chrome and Firefox. The full rewrite replaces the Boa frontend, interpreter, heap, and built-ins. The compatibility target is observable behavior for the agreed standards and browser API surface. Track reference-engine throughput and startup separately from semantic parity. The initial deliverable runs on HATOS x86-64 and on the x86-64 development workstation. The default renderer uses the CPU.
+
+## 1. Characterization tests before the rewrite
+
+### 1.1 Reference runners and records
+
+1. Pin the ECMAScript edition, Test262 revision, and Web Platform Tests (WPT) revision.
+2. Pin the two shell builds and the two browser builds. Record their versions, source revisions, runtime flags, and artifact hashes.
+3. Run the shell corpus in V8 `d8`, SpiderMonkey `js`, and the current Boa backend.
+4. Run the browser corpus in Chrome, Firefox, and ECHeeweb in headed and headless modes.
+5. Record the commands, environment, fixture hashes, exit categories, and normalized results.
+6. Run the reference corpus three times with a fixed seed. Investigate inconsistent results before you approve a baseline.
+7. Put the first baseline in CI before work starts on the replacement parser.
+
+Use one manifest for the shell cases. It gives the test ID, source, feature, script or module mode, flags, and timeout. It also gives the assertion, expected phase, and source reference. Preserve Test262 harness features such as `$262`, realms, agents, and `$DONE`. Run strict and non-strict variants as the metadata specifies. Preserve the distinct parse, resolution, and runtime failure phases.
+
+Use a normalized result format for typed values, property descriptors, thrown errors, and event order. Preserve UTF-16 code units, negative zero, NaN, infinity, BigInt values, and separate object and symbol identities. Keep the reference result, candidate result, and reason for each accepted difference. Standard allowances for locale, output format, and timing need explicit rules. A specification or a review of the applicable test decides what to do when the reference engines disagree.
+
+Record these result classes separately: pass, incorrect result, unsupported feature, expected failure, crash, timeout, and fixture or oracle failure. Count each class in the report. An unsupported feature counts against coverage until it works. Each expected failure has an issue, an affected revision, a reason, and an owner.
+
+### 1.2 Initial test inventory
+
+| Layer | Characterization cases |
+|---|---|
+| Source and parser | UTF-8 and UTF-16, lone surrogates, BOM, CRLF, source locations, escapes, regex versus division, templates, ASI, strict mode, early errors, declarations, destructuring, private names, and modules. Test large valid input and the existing nesting-limit behavior. |
+| Values and semantics | Numeric corner cases, coercion and side effects, equality, property order, descriptors, prototype mutation, arrays with holes, symbols, BigInt, proxies, iterators, generators, classes, closures, TDZ, direct and indirect eval, and exception paths through finally. |
+| Built-ins | String and Unicode operations, regular expressions, JSON, collections, typed arrays, resizable buffers, Atomics, shared memory, Date, Intl, weak references, and finalizers. Fix locale and time zone for comparable tests. |
+| Async and modules | Job and task order, thenable assimilation, rejection reports, async generators, import cache, live bindings, cycles, top-level await, dynamic import, and error propagation. |
+| Heap and embedder | Cross-realm identity, roots across callbacks, cycles, weak maps, host-object lifetime, exceptions during host calls, pending jobs at teardown, and repeated document creation and close. Use stress-GC and memory limits. |
+| WebAssembly | Binary validation, trap categories, imports and exports, memory and table limits, JavaScript value conversion, JS promises from compilation APIs, and browser loading paths. |
+| Browser host | Script order, `noscript`, DOM mutation and layout, event propagation and default actions, click and keyboard input, form submission, timers and microtask checkpoints, URL and history, cookies and storage, networking policy, workers, and navigation cancellation. |
+| Browser integration | Headed and headless fixture flows, screenshots, same-document navigation, redirects, new browsing contexts, and opt-in BiDi and MCP commands. |
+| Resistance to faults | Deep grammar and module graphs, repeated interrupts, invalid bytecode, GC during host callbacks, and resource exhaustion in parsing, execution, or regular expressions. Confirm recoverable limits and teardown. |
+
+Use Test262 for ECMAScript and the [WebAssembly specification tests](https://github.com/WebAssembly/spec/tree/main/test/core) for the Wasm core. Use WPT and original local fixtures for host and browser behavior. Use the two upstream shell suites for additional regressions. Record the license of each imported test corpus. Keep original test metadata and notices. [Test262](https://github.com/tc39/test262), [WPT](https://web-platform-tests.org/)
+
+Use a loopback HTTP and HTTPS fixture server with deterministic content, controlled delays, and resource request logs. Compare URL, DOM, events, requests, and selected paint regions. Full-page pixel equality across engines is unsuitable because antialiasing and fonts can differ. Use fixed fonts, scale, viewport, color scheme, locale, and time zone for local comparisons. Store event traces and PNGs with a failed case.
+
+### 1.3 Live end-to-end browser tests
+
+Use visible controls and real pointer or keyboard actions. Compare the final rendered behavior in ECHeeweb, Chrome, and Firefox.
+
+| Site and scenario | Actions and pass evidence |
+|---|---|
+| [Google Search](https://www.google.com/) | Open the home page. Type a fixed public query such as `Rust programming language`. Submit with Enter. Require a visible organic result list. Click a visible result, then require the destination URL and a visible content heading. Back must return to the results. An interstitial does not satisfy the results assertion. |
+| [Slashdot](https://slashdot.org/) | Find a visible story that has a source link. Read its target. Click the source link and wait for the publisher to load. Accept the expected tab or window transition. Require the destination host, a meaningful title, and visible article content. |
+| [Wikipedia](https://en.wikipedia.org/wiki/Rust_%28programming_language%29) | Load the Rust article. Click a contents link and check the fragment and scroll position. Click an internal article link. Check its heading and the Back behavior. |
+| [MDN Promise reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) | Open the reference page. Check that it renders the Promise heading and an example. Click a link to an API method and check the destination and its visible heading. |
+| [GitHub Rust repository](https://github.com/rust-lang/rust) | Open the public repository page. Open the Code menu. Check menu visibility and dismiss it using Escape. Open a visible repository file and check the file view and rendered contents. |
+
+For Google, use loopback cases for an HTTP redirect, an HTML refresh, a script navigation, and a fallback link. Assert the final content, redirect order, and Back behavior. For Slashdot, use a second loopback origin as the publisher. Exercise links that open in the current tab and a new tab. Route actions through the normal input path in each browser mode. Use semantic roles and labels where available.
+
+Each flow has a deterministic equivalent on loopback. The loopback suite runs on every change and can block a merge. Run the live suite on an explicit command and on a low-rate schedule in CI. Use clean, logged-out sessions, a fixed locale, bounded retries for transient failures, and no personal queries or credentials. The runner must respect site limits. Record consent pages, access challenges, rate limits, outages, and changed selectors independently of engine failures. A challenged or inconclusive run cannot count as a pass.
+
+Record the page and action at failure, the URL chain, a redacted DOM or accessibility snapshot, console errors, and a screenshot. Redact cookies, tokens, session identifiers, and private input. Record which reference browsers completed the same flow. Supplement each reproducible live failure with a small local regression fixture. The fixture preserves the browser behavior under test and gives CI a stable check.
+
+For the initial browser release gate, require a confirmed headed and headless Google results click and Slashdot publisher click on x86-64. Also require the local equivalents on every change. Require a satisfactory result for each site in the live support matrix at a release candidate. Re-run a site when the oracle reports an inconclusive result. Keep Google and Slashdot failures open until the original visible flows pass.
+
+## 2. What the reference code shows
+
+The review covers selected source files at the pinned revisions. It does not include a full audit or a build of either reference engine. The first milestone builds or acquires the reference shells and establishes the execution baseline.
+
+| Area | V8 observation | SpiderMonkey observation | Boacam design decision |
+|---|---|---|---|
+| Parse and compile | The parser and preparser split full parse work from delayed function work. The bytecode generator has its own stack limit. [Parser](https://github.com/v8/v8/blob/9e832d3257cc08541af52482ed76cfe979d9a759/src/parsing/parser.cc), [Bytecode generator](https://github.com/v8/v8/blob/9e832d3257cc08541af52482ed76cfe979d9a759/src/interpreter/bytecode-generator.cc) | The parser checks recursion. Stencil separates compile output from live GC objects. [Parser](https://github.com/mozilla-firefox/firefox/blob/da311f31184c0e963c201dc03b40e4be946ae31e/js/src/frontend/Parser.cpp), [Stencil](https://github.com/mozilla-firefox/firefox/blob/da311f31184c0e963c201dc03b40e4be946ae31e/js/src/frontend/CompilationStencil.h) | Use explicit limits at parse and compile boundaries. Keep bytecode and source metadata independent of live heap objects. |
+| Objects and dispatch | Maps represent object layout and shape transitions. Inline caches serve property operations. [Maps](https://github.com/v8/v8/blob/9e832d3257cc08541af52482ed76cfe979d9a759/src/objects/map.h), [Inline caches](https://github.com/v8/v8/blob/9e832d3257cc08541af52482ed76cfe979d9a759/src/ic/ic.cc) | Shapes and CacheIR describe guarded fast paths. The interpreter supplies a basic execution path. [CacheIR](https://github.com/mozilla-firefox/firefox/blob/da311f31184c0e963c201dc03b40e4be946ae31e/js/src/jit/CacheIR.h), [Interpreter](https://github.com/mozilla-firefox/firefox/blob/da311f31184c0e963c201dc03b40e4be946ae31e/js/src/vm/Interpreter.cpp) | Start with complete property semantics and an interpreter. Add guarded Rust caches after correctness and profiles justify them. |
+| Realms and collection | Isolates hold execution state. The heap uses separate collection paths, and the microtask queue has explicit checkpoints. [Isolate](https://github.com/v8/v8/blob/9e832d3257cc08541af52482ed76cfe979d9a759/src/execution/isolate.h), [Microtasks](https://github.com/v8/v8/blob/9e832d3257cc08541af52482ed76cfe979d9a759/src/execution/microtask-queue.cc) | Realms define execution boundaries. The context exposes a job queue, and the collector manages nursery and full collection paths. [Realm](https://github.com/mozilla-firefox/firefox/blob/da311f31184c0e963c201dc03b40e4be946ae31e/js/src/vm/Realm.h), [Context](https://github.com/mozilla-firefox/firefox/blob/da311f31184c0e963c201dc03b40e4be946ae31e/js/src/vm/JSContext.h) | Use rooted Rust handles and an explicit job queue. The browser owns the checkpoints, task selection, and page teardown. |
+| Modules | Source-text module evaluation tracks graph order and async state. [Modules](https://github.com/v8/v8/blob/9e832d3257cc08541af52482ed76cfe979d9a759/src/objects/source-text-module.cc) | Module evaluation has its own traversal, status, and recursion checks. [Modules](https://github.com/mozilla-firefox/firefox/blob/da311f31184c0e963c201dc03b40e4be946ae31e/js/src/vm/Modules.cpp) | Model module state and errors explicitly. Separate the module graph from the host fetch API. |
+
+The two engines implement JavaScript and WebAssembly. Chrome and Firefox supply the DOM, network, input, and layout services. Maintain that boundary in ECHeeweb. [V8 architecture documentation](https://v8.dev/docs), [SpiderMonkey architecture documentation](https://source.firefox.dev/docs/js/)
+
+## 3. Rewrite sequence
+
+Use `boacam` as a Rust module behind the `echeeweb-js` boundary. Give it the same controlled engine interface as the Boa adapter. Promote it to a workspace crate only if that improves the dependency boundary. Keep the Boa adapter available until the compatibility gates pass.
+
+| Stage | Implementation | Exit condition |
+|---|---|---|
+| 0. Baseline | Build the runners and manifests in section 1. Keep the C++ shells and browsers in test tooling. Record the current Boa and ECHeeweb gaps. | Publish reproducible shell, fixture, and live baseline reports. Keep unknown or unavailable results visible. |
+| 1. Engine boundary | Define script, module, realm, value, exception, and host-job interfaces. Route the current browser through the adapter. Give the test runner an explicit backend switch. | Boa preserves its baseline. Both browser frontends use the same interface. |
+| 2. Frontend | Implement the source reader, lexer, parser, early errors, scope resolution, and bytecode emitter in Rust. Keep source spans and explicit nesting and work limits. Build a bytecode verifier. | The frontend passes the applicable positive and negative Test262 cases. Deep inputs produce a recoverable error. |
+| 3. Heap and interpreter | Implement values, call frames, closures, exceptions, environments, an arena of managed objects, rooted handles, and a tracing collector. Add GC stress points and per-context resource accounting. | The matching semantic suite passes under normal collection and stress collection. Host callbacks preserve live references. |
+| 4. Object model and built-ins | Add property descriptors, prototype operations, proxies, collections, typed buffers, regexp, Intl, weak references, and the remaining ECMAScript built-ins. Use explicit Unicode and locale data versions. | The feature matrix shows the test coverage and approved differences for each built-in. |
+| 5. Async and modules | Add promises and job checkpoints, async functions and generators, module linking and evaluation, live bindings, cyclic graphs, top-level await, dynamic imports, and worker or agent boundaries. | Reference traces agree for accepted deterministic cases. Shutdown cancels pending host work and releases roots. |
+| 6. Browser host | Connect the real Blitz DOM, document lifecycle, input, timers, script scheduling, origin-scoped storage, navigation, and fetch policy. Add browser APIs through WPT and live failures. | Local fixture and WPT gates pass. Google result and Slashdot source clicks pass in a real rendered session. |
+| 7. Wasm and measured performance | Implement the Wasm JS interface with a Rust validator and interpreter path. Add measured optimizations such as shape caches and generational collection when profiles justify them. | Wasm and browser suites pass. Approved startup, latency, memory, and throughput budgets hold on CPU and x86-64 musl. |
+| 8. Cutover | Use Boacam for opt-in test runs, then as the candidate default. Keep the Boa build available for rollback during validation. Remove the Boa dependency after the cutover gate passes. | Boacam passes the release audit below. The remaining dependency graph satisfies ECHeeweb policy. |
+
+Use independent Rust code with links to the upstream designs and test sources. Keep the provenance of any proposed source reuse. Review its license and the effect on ECHeeweb before you import it. Open a successor design proposal for the backend decision when the characterization baseline is available.
+
+The browser controls access to the filesystem, network, origin storage, DOM, and automation. The module has no direct network or filesystem authority. Keep the x86-64 musl build, no default automation endpoint, and the native-code and license checks as gates. After stage 7, compare the interpreter against measured performance budgets. If it misses a budget, profile the workload before proposing an additional tier. Review V8 feedback and deoptimization and SpiderMonkey Baseline and Warp in a separate design pass. Require semantic parity across tiers and a tested interpreter fallback before any optimized tier ships. [V8 Sparkplug](https://v8.dev/blog/sparkplug), [SpiderMonkey Warp](https://hacks.mozilla.org/2020/11/warp-improved-js-performance-in-firefox-83/)
+
+Treat process isolation as explicit browser design work. Run browser content with the same safety checks in test and release builds.
+
+## 4. Release audit
+
+- Fix the target standards editions and required API surface in the test manifest. Each feature needs an owner, a reference, and tests.
+- Require zero unexplained mismatches on the agreed deterministic set. Require zero failures in the local end-to-end release fixtures.
+- Publish pass, fail, unsupported, and unstable counts by feature and runner. Include the results of the Google, Slashdot, Wikipedia, MDN, and GitHub flows.
+- Check both frontends, x86-64 workstation and musl builds, and the default privacy and automation behavior.
+- Review parser and VM limits, roots, host lifetimes, origin boundaries, TLS, and teardown. Require zero known process crashes in the release corpus.
+- Establish performance budgets from measured workstation and HATOS baselines. Record cold and warm runs, tail latency, peak memory, and the benchmark inputs.
+- Retire the old backend after the candidate passes the complete audit. Keep the baseline, tests, and artifacts so later changes can be compared.
+
+The existing preview has passed a live Slashdot source click in an automated browser session. Its Google flow still meets an interstitial after the fallback link. Record both observations in the initial browser baseline. A later live run must verify both flows against the actual release candidate.

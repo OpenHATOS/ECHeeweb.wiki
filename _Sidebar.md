@@ -22,4 +22,5 @@
 - [Bootstrap tasks](Plan-Repository-Bootstrap-Tasks)
 - [Headless MVP](Plan-Headless-MVP)
 - [Integrated MVP draft](Plan-Integrated-MVP)
+- [Boacam implementation plan](Plan-Boacam)
 - [Milestones and issues](https://github.com/OpenHATOS/ECHeeweb/milestones)
