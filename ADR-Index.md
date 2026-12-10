@@ -13,3 +13,4 @@ Every architecture decision record (ADR), in number order.
 | [ADR-0007](ADR-0007-Engine-Assembly-Blitz) | Use Blitz as the engine assembly for the headless MVP | accepted | Blitz 0.3 with `system-fonts` and `accessibility` off. Only `echeeweb-engine` uses its types. |
 | [ADR-0008](ADR-0008-CPU-Rasterizer-Vello-Cpu) | Use vello_cpu as the CPU rasterizer | accepted | `vello_cpu` through `anyrender`. `tiny-skia` stays as a second backend for tests. |
 | [ADR-0009](ADR-0009-Boa-For-The-Headless-MVP) | Use Boa as the JavaScript engine of the headless MVP | accepted | Boa 0.22 behind `JsEngine`, for the MVP only. SpiderMonkey stays the desktop default of ADR-0006. |
+| [ADR-0010](ADR-0010-Vendored-Crates-With-Changes) | Vendor the third-party crates that ECHeeweb must change | accepted | Changed copies go in `vendor/` as `echeeweb-<original name>`, with `VENDORED.md` and the original license. |

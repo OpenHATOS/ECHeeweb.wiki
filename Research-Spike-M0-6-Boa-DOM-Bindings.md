@@ -27,7 +27,7 @@ This page gives the result of spike M0.6. The spike makes two DOM bindings for t
 
 The `main` branch of Boa on 2026-12-08 (commit `4c56bfec2a`) has the same `~2.3` pins.
 
-The spike puts a copy of `boa_engine` and `boa_parser` 0.22.0 in a local folder, and changes the two requirements to `^2.3.0`. A `[patch.crates-io]` entry in the spike workspace uses the copies. Cargo then selects ICU4X 2.4.0 for all crates. The program works with ICU4X 2.4.0.
+The spike puts a copy of `boa_engine` and `boa_parser` 0.22.0 in a local folder, and changes the ICU4X requirements from `~2.3` to `^2.3`: ten in `boa_engine` and one in `boa_parser`. The table shows the two that are not optional. A `[patch.crates-io]` entry in the spike workspace uses the copies. Cargo then selects ICU4X 2.4.0 for all crates. The program works with ICU4X 2.4.0.
 
 The pins in `boa_icu_provider` are also `~2.3`. That crate comes in only with the `intl_bundled` feature, which is off.
 
@@ -100,7 +100,7 @@ The M0.2 binary has Blitz, two rasterizers and four fonts, and it is 21.0 MB str
 ## 6. Effect on the plan
 
 - [ADR-0009](ADR-0009-Boa-For-The-Headless-MVP) proposes Boa for the headless MVP.
-- Before task M2.1, ask Boa upstream to change the ICU4X pins. Do not put a `[patch]` entry in the code repository.
+- [ADR-0010](ADR-0010-Vendored-Crates-With-Changes) vendors the two crates as `echeeweb-boa_engine` and `echeeweb-boa_parser` (commit [4aa2fd3](https://github.com/OpenHATOS/ECHeeweb/commit/4aa2fd3)). There is no `[patch]` entry in the code repository.
 - RFC-0002 (task M2.6) uses findings 2, 3 and 5.
 - The binary is larger than the plan expected. Task M5.7 records the size of the release binary.
 

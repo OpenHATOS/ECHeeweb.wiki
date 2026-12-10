@@ -89,3 +89,4 @@ A small JavaScript engine in C.
 * Related: [ADR-0004](ADR-0004-Engine-Built-From-Servo-Components), [ADR-0006](ADR-0006-HATOS-Is-The-First-Class-Platform), [ADR-0007](ADR-0007-Engine-Assembly-Blitz), [Research-Rendering-Engine-Options](Research-Rendering-Engine-Options).
 * Boa source: <https://github.com/boa-dev/boa>.
 * Look at this decision again after task M2.7, or when SpiderMonkey has a static musl build.
+* Upstream did not change the ICU4X pins before M2.1. [ADR-0010](ADR-0010-Vendored-Crates-With-Changes) vendors `boa_engine` and `boa_parser` as `echeeweb-boa_engine` and `echeeweb-boa_parser`, as the Confirmation of this ADR asks.

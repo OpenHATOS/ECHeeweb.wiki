@@ -268,7 +268,6 @@ The headings of this section come from the RFC template. They name the guiding p
 ## 13. Unresolved questions
 
 - The time limit of a script: Boa has no limit for time. Is a check of an atomic flag in the loop and call limits of Boa sufficient, or does the engine need a change in Boa?
-- The ICU4X pins of Boa 0.22 (ADR-0009): the change must come from upstream before task M2.1.
 - The WebSocket crate of `echeeweb-bidi` and its dependency tree. RFC-0003 selects it.
 - Does `rmcp` have a dependency on native TLS through its default features? Task M4.2 checks this.
 
