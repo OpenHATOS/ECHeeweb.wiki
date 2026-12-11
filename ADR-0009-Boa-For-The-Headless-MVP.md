@@ -1,6 +1,6 @@
 # ADR-0009: Use Boa as the JavaScript engine of the headless MVP
 
-- **Status:** accepted
+- **Status:** superseded by [ADR-0012](ADR-0012-Boa-For-The-Window-And-Headless-Modes)
 - **Date:** 2026-12-10
 - **Decision-makers:** Kerry Hatcher
 - **Consulted:** none
@@ -90,3 +90,4 @@ A small JavaScript engine in C.
 * Boa source: <https://github.com/boa-dev/boa>.
 * Look at this decision again after task M2.7, or when SpiderMonkey has a static musl build.
 * Upstream did not change the ICU4X pins before M2.1. [ADR-0010](ADR-0010-Vendored-Crates-With-Changes) vendors `boa_engine` and `boa_parser` as `echeeweb-boa_engine` and `echeeweb-boa_parser`, as the Confirmation of this ADR asks.
+* [ADR-0012](ADR-0012-Boa-For-The-Window-And-Headless-Modes) supersedes this ADR. It uses Boa in the window and in the headless mode. [ADR-0011](ADR-0011-Maintained-Boa-Forks) gives the names of the Boa forks.

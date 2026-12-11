@@ -1,14 +1,29 @@
 # Plan: Integrated headed and headless MVP
 
-**Status:** Draft for maintainer review  
-**Evidence:** `main` at `8ea1568`, `mvp` at `e4c6a1f`, wiki at `afa4667`  
-**Tracking:** [Issue #71](https://github.com/OpenHATOS/ECHeeweb/issues/71)
+**Status:** accepted. The preview is on `main` since [af3ac75](https://github.com/OpenHATOS/ECHeeweb/commit/af3ac75).  
+**Evidence:** `main` at `8ea1568`, `mvp` at `e4c6a1f`, wiki at `afa4667` (first draft). Progress on 2026-12-11: `main` at `0541492`.  
+**Tracking:** [Issue #71](https://github.com/OpenHATOS/ECHeeweb/issues/71)  
+**Design:** [RFC-0005](RFC-0005-Shared-Browser-Lifecycle-And-Packaging), [ADR-0011](ADR-0011-Maintained-Boa-Forks), [ADR-0012](ADR-0012-Boa-For-The-Window-And-Headless-Modes). Engine and paint basis: [ADR-0007](ADR-0007-Engine-Assembly-Blitz), [ADR-0008](ADR-0008-CPU-Rasterizer-Vello-Cpu). Prior work: [Plan-Headless-MVP](Plan-Headless-MVP).
 
 ## Result
 
 Deliver a CPU browser with a window and a display-free CLI from the same source and release. Both modes use the same page engine. The window has tabs, address entry, back, forward, reload, link selection, scroll and basic form input. The CLI loads a page and writes a screenshot or the DOM. The release also has a tested WebDriver BiDi subset and optional MCP on stdio.
 
 The first shared milestone delivers static pages in both modes. The next milestone adds scripts and DOM changes to both. BiDi and MCP follow the shared engine and can proceed in parallel after the input and event contracts stabilize. Release the result as an experimental preview. Track process isolation in [#7](https://github.com/OpenHATOS/ECHeeweb/issues/7) before a daily-browser release claim.
+
+## Progress
+
+The table shows the state on 2026-12-11.
+
+| Step | State | Done | Open |
+|---|---|---|---|
+| 1. Shared architecture | Done | [RFC-0005](RFC-0005-Shared-Browser-Lifecycle-And-Packaging) and [ADR-0012](ADR-0012-Boa-For-The-Window-And-Headless-Modes). The `gui` feature gives the window build. The build with no default features is the static musl CLI. The register has `NX-0010` for `libxkbcommon` ([#72](https://github.com/OpenHATOS/ECHeeweb/issues/72)). | A check of the HATOS compositor with the CPU window. |
+| 2. Shared static browser | Mostly done | One engine for the window and the CLI: Blitz page, subresources, `vello_cpu` paint, embedded fonts, tabs, address entry, history, reload, scroll, link selection and basic form input. | A test that compares window and CLI pixels. zstd ([#38](https://github.com/OpenHATOS/ECHeeweb/issues/38)). |
+| 3. Shared script and input | In progress | Opt-in classic scripts with the maintained Boa forks ([ADR-0011](ADR-0011-Maintained-Boa-Forks)). Later commits add parser recursion limits, browser script APIs, the HTML scripting mode and navigation APIs. [Plan-Boacam](Plan-Boacam) starts the compatibility records. | The script time limit ([#67](https://github.com/OpenHATOS/ECHeeweb/issues/67)), the DOM binding RFC ([#49](https://github.com/OpenHATOS/ECHeeweb/issues/49)), the WPT baseline ([#50](https://github.com/OpenHATOS/ECHeeweb/issues/50)). |
+| 4. Protocol adapters | Subset done | BiDi on loopback with a token and an `Origin` check. MCP on stdio, with `evaluate` only behind `--mcp-allow-script`. | The protocol RFCs ([#51](https://github.com/OpenHATOS/ECHeeweb/issues/51), [#60](https://github.com/OpenHATOS/ECHeeweb/issues/60)), BiDi failure tests, and a test with a real MCP client. |
+| 5. Release | Not started | None | [#64](https://github.com/OpenHATOS/ECHeeweb/issues/64) to [#70](https://github.com/OpenHATOS/ECHeeweb/issues/70), [#21](https://github.com/OpenHATOS/ECHeeweb/issues/21), and the process model ([#7](https://github.com/OpenHATOS/ECHeeweb/issues/7)). |
+
+The preview is for trusted pages only, because it has no sandbox.
 
 ## What exists
 

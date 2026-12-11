@@ -1,6 +1,6 @@
 # RFC-0001: Headless engine architecture
 
-- **Status:** accepted
+- **Status:** superseded by [RFC-0005](RFC-0005-Shared-Browser-Lifecycle-And-Packaging)
 - **Date:** 2026-12-10
 - **Authors:** Kerry Hatcher (draft written by Claude)
 - **Reviewers:** Kerry Hatcher

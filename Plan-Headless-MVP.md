@@ -1,9 +1,11 @@
 # Plan: Headless MVP on x86-64
 
-- **Status:** accepted
+- **Status:** superseded by [Plan-Integrated-MVP](Plan-Integrated-MVP)
 - **Date:** 2026-12-10
 - **Owner:** Kerry Hatcher (maintainer)
 - **Related:** [PRD-0001](PRD-0001-ECHeeweb-Browser), [ADR-0002](ADR-0002-Pure-Rust-Policy-And-Native-Code-Register), [ADR-0004](ADR-0004-Engine-Built-From-Servo-Components), [ADR-0006](ADR-0006-HATOS-Is-The-First-Class-Platform), [Research-Rendering-Engine-Options](Research-Rendering-Engine-Options), [Research-Automation-Protocols](Research-Automation-Protocols)
+
+> **Note:** [Plan-Integrated-MVP](Plan-Integrated-MVP) replaces this plan. At this time, the first release has a window and a headless CLI with the same engine. [RFC-0005](RFC-0005-Shared-Browser-Lifecycle-And-Packaging) supersedes RFC-0001, and [ADR-0012](ADR-0012-Boa-For-The-Window-And-Headless-Modes) supersedes ADR-0009. The issues of M1 to M5 stay open, and the integrated plan uses them. This page stays as the record of the M0 spikes and the task list.
 
 This page gives the plan for the first minimum viable product (MVP) of ECHeeweb. The MVP is a headless browser for `x86_64-unknown-linux-musl`. It has no window and no GPU. Test and CI/CD engineers can control it with WebDriver BiDi or with MCP.
 
@@ -130,6 +132,8 @@ Issue numbers: M0 tasks are #29 to #35. M1 tasks are #36 to #43. M2 tasks are #4
 **Gap in M1.2.** The plan asks for `zstd` content decoding with `ruzstd`. The `echeeweb-net` crate decodes `gzip`, `deflate` and `br` only. The work is tracked as M1.2a, issue #38.
 
 **Pull requests.** PR #28 (brotli 9) is open and its checks pass. PR #27 (a windowed MVP) needs to conform to RFC-0001 before it merges. The work is tracked in issue #71.
+
+**Update on 2026-12-11.** Commit [af3ac75](https://github.com/OpenHATOS/ECHeeweb/commit/af3ac75) puts the window and the headless preview on `main`. It does the work of M1.4 to M1.6 and parts of M2, M3 and M4 in a first form. The issues stay open until their tests are complete. See the progress table of [Plan-Integrated-MVP](Plan-Integrated-MVP).
 
 ### M0: Spikes and design
 

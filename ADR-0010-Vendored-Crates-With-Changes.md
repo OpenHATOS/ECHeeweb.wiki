@@ -1,6 +1,6 @@
 # ADR-0010: Vendor the third-party crates that ECHeeweb must change
 
-- **Status:** accepted
+- **Status:** superseded by [ADR-0011](ADR-0011-Maintained-Boa-Forks)
 - **Date:** 2026-12-10
 - **Decision-makers:** Kerry Hatcher
 - **Consulted:** none
@@ -91,3 +91,4 @@ The spike used this method.
 * The vendored crates: `vendor/echeeweb-boa_engine` and `vendor/echeeweb-boa_parser`, commit [4aa2fd3](https://github.com/OpenHATOS/ECHeeweb/commit/4aa2fd3). The rules are also in `vendor/README.md`.
 * Related: [ADR-0009](ADR-0009-Boa-For-The-Headless-MVP), [ADR-0007](ADR-0007-Engine-Assembly-Blitz), [ADR-0002](ADR-0002-Pure-Rust-Policy-And-Native-Code-Register), [RFC-0001](RFC-0001-Headless-Engine-Architecture), [Research-Spike-M0-6-Boa-DOM-Bindings](Research-Spike-M0-6-Boa-DOM-Bindings).
 * A request to Boa upstream to change the pins stays useful. It needs the approval of the maintainer.
+* [ADR-0011](ADR-0011-Maintained-Boa-Forks) supersedes this ADR. It keeps the general rules and names the Boa forks `echeewb_engine` and `echeeweb_parser`.

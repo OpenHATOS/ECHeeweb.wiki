@@ -1,10 +1,10 @@
 # PRD-0001: ECHeeweb browser
 
 - **Status:** draft
-- **Date:** 2026-12-08
+- **Date:** 2026-12-11
 - **Owner:** Kerry Hatcher (maintainer)
 - **Reviewers:** to be named
-- **Related:** [ADR-0001](ADR-0001-License-MIT-Or-Apache-2.0), [ADR-0002](ADR-0002-Pure-Rust-Policy-And-Native-Code-Register), [ADR-0003](ADR-0003-Zorva-Integration-Is-Optional-And-Local), [ADR-0004](ADR-0004-Engine-Built-From-Servo-Components), [ADR-0005](ADR-0005-GUI-Framework-Iced), [ADR-0006](ADR-0006-HATOS-Is-The-First-Class-Platform), [Research-Automation-Protocols](Research-Automation-Protocols), [Research-Rendering-Engine-Options](Research-Rendering-Engine-Options)
+- **Related:** [ADR-0001](ADR-0001-License-MIT-Or-Apache-2.0), [ADR-0002](ADR-0002-Pure-Rust-Policy-And-Native-Code-Register), [ADR-0003](ADR-0003-Zorva-Integration-Is-Optional-And-Local), [ADR-0004](ADR-0004-Engine-Built-From-Servo-Components), [ADR-0005](ADR-0005-GUI-Framework-Iced), [ADR-0006](ADR-0006-HATOS-Is-The-First-Class-Platform), [Research-Automation-Protocols](Research-Automation-Protocols), [Research-Rendering-Engine-Options](Research-Rendering-Engine-Options), [Plan-Integrated-MVP](Plan-Integrated-MVP), [RFC-0005](RFC-0005-Shared-Browser-Lifecycle-And-Packaging), [ADR-0012](ADR-0012-Boa-For-The-Window-And-Headless-Modes)
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
 "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
@@ -135,6 +135,32 @@ No release date is set. The engine and GUI direction is decided in
 [ADR-0004](ADR-0004-Engine-Built-From-Servo-Components) and
 [ADR-0005](ADR-0005-GUI-Framework-Iced). The repository bootstrap is
 described in [Plan-Repository-Bootstrap](Plan-Repository-Bootstrap).
+
+The first release is an experimental preview for x86-64. The plan is
+[Plan-Integrated-MVP](Plan-Integrated-MVP), and the design is
+[RFC-0005](RFC-0005-Shared-Browser-Lifecycle-And-Packaging). The earlier
+[Plan-Headless-MVP](Plan-Headless-MVP) is prior work.
+
+The preview scope:
+
+- A window with tabs, address entry, back, forward, reload, link
+  selection, scroll and basic form input.
+- A headless CLI that writes a PNG or the DOM.
+- A WebDriver BiDi subset and an MCP subset. Each starts only with its
+  flag (PRD-0001-R7, PRD-0001-R8).
+- Tracker blocking, cookies in memory only, and no cookies on subresource
+  requests.
+- Page scripts with Boa, off by default.
+
+The preview does not satisfy these requirements: PRD-0001-R5 (no settings
+page), PRD-0001-R6 (no developer tools), PRD-0001-R12 (no Playwright
+target) and PRD-0001-R14 (no Zorva integration). The preview has no
+sandbox. Thus it is for trusted pages only.
+
+The work that remains before the preview release: the script time limit,
+the network privacy test, the security review, fuzz tests, a test on
+HATOS, and the release files (checksums, licenses and the native report).
+[Plan-Integrated-MVP](Plan-Integrated-MVP), step 5, lists the issues.
 
 ## 11. Risks
 
