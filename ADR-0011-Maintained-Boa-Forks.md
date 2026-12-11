@@ -22,17 +22,17 @@ At this time, the two crates are more than a temporary copy. ECHeeweb changes th
 
 ## Considered Options
 
-* Two named forks: `echeewb_engine` and `echeeweb_parser`, with the library names `boa_engine` and `boa_parser`
+* Two named forks: `echeeweb_engine` and `echeeweb_parser`, with the library names `boa_engine` and `boa_parser`
 * Keep the ADR-0010 names `echeeweb-boa_engine` and `echeeweb-boa_parser`
 * Move the forks to a different repository in the OpenHATOS organization
 
 ## Decision Outcome
 
-Chosen option: "Two named forks", because the maintainer selected it in commit [7924e1d](https://github.com/OpenHATOS/ECHeeweb/commit/7924e1d). The package names identify the forks, and the library names keep the Boa paths.
+Chosen option: "Two named forks", because the maintainer selected it in commit [7924e1d](https://github.com/OpenHATOS/ECHeeweb/commit/7924e1d). Commit [525904b](https://github.com/OpenHATOS/ECHeeweb/commit/525904b) corrects the engine package name from `echeewb_engine` to `echeeweb_engine`. The package names identify the forks, and the library names keep the Boa paths.
 
 The rules:
 
-- The engine fork is the package `echeewb_engine` in `vendor/echeewb_engine/`. Its library name is `boa_engine`.
+- The engine fork is the package `echeeweb_engine` in `vendor/echeeweb_engine/`. Its library name is `boa_engine`.
 - The parser fork is the package `echeeweb_parser` in `vendor/echeeweb_parser/`. Its library name is `boa_parser`.
 - The engine fork uses the parser fork by path, with the exact version `=0.22.0`.
 - ECHeeweb crates rename the engine fork to `boa_engine` in their dependency entry. Only `echeeweb-js` and the tooling crate `tools/compat-boa-shell` use it.
@@ -54,7 +54,6 @@ This ADR supersedes ADR-0010. The general rules of ADR-0010 stay the same, and t
 * Good, because `Cargo.lock` and `cargo tree` show the fork names, and the source code continues to use `boa_engine` and `boa_parser`.
 * Good, because one review covers the two forks and their upstream revision.
 * Bad, because the package names of the forks do not use the `echeeweb-<original name>` pattern of ADR-0010. A new contributor must read this ADR or `vendor/README.md` to find the forks.
-* Bad, because the engine package name `echeewb_engine` and the parser package name `echeeweb_parser` do not use the same prefix. A search for `echeeweb_` does not find the engine fork.
 * Bad, because `cargo deny check advisories` does not match Boa advisories to the fork names. A person must examine the Boa advisories by hand.
 
 ### Confirmation
