@@ -10,11 +10,11 @@ The end state includes ECMAScript, the WebAssembly JavaScript interface, and the
 
 ## 1. Characterization tests before the rewrite
 
-### 1.0 Baseline status at `525904b`
+### 1.0 Baseline status
 
 Stage 0 is open. The browser uses the Boa fork in `vendor/echeeweb_engine`.
 The shell runner can test a small set of scripts. The feature list is empty.
-Two errors can change the test results.
+The first review found two errors.
 
 - **Reference shell.** The d8 driver uses indirect `eval`. Two tests for global variables gave different results with the driver and with scripts in Node.
   Run the two tests again on the specified d8 build. See [issue #106](https://github.com/OpenHATOS/ECHeeweb/issues/106).
@@ -37,6 +37,20 @@ Use the [CI report](https://github.com/OpenHATOS/ECHeeweb/issues/84) to show the
 Keep the shell results separate from the browser results.
 At stage 1, run the [browser tests](https://github.com/OpenHATOS/ECHeeweb/issues/82) with Boa before and after the [adapter change](https://github.com/OpenHATOS/ECHeeweb/issues/85).
 Run each test again with Boacam as soon as it can run the script.
+
+### Compatibility records
+
+[PR #109](https://github.com/OpenHATOS/ECHeeweb/pull/109) added version 2 of the [result format](https://github.com/OpenHATOS/ECHeeweb/blob/main/web/src/content/docs/automation/compatibility.md#version-2-records) in `0c1b91d`.
+The validator checks typed values, object identity, error phases, observation hashes and outcome totals.
+The shell reports stages. It does not yet supply a typed observation.
+
+Boa and SpiderMonkey 162.0 passed the two variants of one Test262 case three times each.
+See the [test procedure](https://github.com/OpenHATOS/ECHeeweb/pull/109) and [input hashes](https://github.com/OpenHATOS/ECHeeweb/issues/80#issuecomment-7714511600).
+These results cover one case. They do not establish the baseline.
+
+The d8 command sets a seed of 1. The Boa and SpiderMonkey commands do not set a seed.
+Keep tests that depend on random values out of the deterministic set until the runner can control this input.
+Track the shell work in [issue #81](https://github.com/OpenHATOS/ECHeeweb/issues/81).
 
 ### 1.1 Reference runners and records
 
