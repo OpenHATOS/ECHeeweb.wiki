@@ -18,8 +18,10 @@ Two errors can change the test results.
 
 - **Reference shell.** The d8 driver uses indirect `eval`. Two tests for global variables gave different results with the driver and with scripts in Node.
   Run the two tests again on the specified d8 build. See [issue #106](https://github.com/OpenHATOS/ECHeeweb/issues/106).
-- **Browser host.** If a script throws an exception, the next script can read a value before a promise callback changes it.
-  Check the exception and the sequence of events in each browser mode. See [issue #107](https://github.com/OpenHATOS/ECHeeweb/issues/107).
+- **Browser host.** [PR #108](https://github.com/OpenHATOS/ECHeeweb/pull/108) corrected [issue #107](https://github.com/OpenHATOS/ECHeeweb/issues/107) in `1f3408a`.
+  The browser keeps the original error text and runs the promise callback before the next script.
+  The [loopback test](https://github.com/OpenHATOS/ECHeeweb/blob/1f3408a/crates/echeeweb/tests/fixtures/checkpoint.html) gave `start-throw-job-next` in ECHeeweb, Chrome 159.0.8154.59 and Firefox 162.0.
+  Each browser gave the same result in window and headless modes.
 
 Use the [baseline checklist](https://github.com/OpenHATOS/ECHeeweb/issues/75) before work on the parser.
 
