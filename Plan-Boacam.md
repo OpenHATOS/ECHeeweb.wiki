@@ -13,7 +13,10 @@ The end state includes ECMAScript, the WebAssembly JavaScript interface, and the
 ### 1.0 Baseline status
 
 Stage 0 is open. The browser uses the Boa fork in `vendor/echeeweb_engine`.
-The shell runner can test a small set of scripts. The feature list is empty.
+[PR #111](https://github.com/OpenHATOS/ECHeeweb/pull/111) added the [shell suite](https://github.com/OpenHATOS/ECHeeweb/blob/6560336/xtask/compat/shell.toml) in `6560336`.
+The runner accepts tests without feature tags and tests with only the 17 standard tags in the list.
+The report identifies excluded tags and host requirements.
+Selected tests that require `$262`, agents, realms or a specified `CanBlock` value get `fixture_failure`.
 The first review found two errors.
 
 - **Reference shell.** [PR #110](https://github.com/OpenHATOS/ECHeeweb/pull/110) corrected [issue #106](https://github.com/OpenHATOS/ECHeeweb/issues/106).
@@ -54,7 +57,17 @@ These results cover one case. They do not establish the baseline.
 
 The d8 command sets a seed of 1. The Boa and SpiderMonkey commands do not set a seed.
 Keep tests that depend on random values out of the deterministic set until the runner can control this input.
-Track the shell work in [issue #81](https://github.com/OpenHATOS/ECHeeweb/issues/81).
+The [shell procedure](https://github.com/OpenHATOS/ECHeeweb/blob/6560336/web/src/content/docs/automation/compatibility.md#run-the-shell-suite) uses 12 Test262 files. It also uses two upstream regression tests and one local test.
+The local test checks object lifetime across two garbage collections and a promise job.
+The runner checks module imports and async completion before each repetition.
+It rejects completion signals from the prelude and its promise jobs.
+
+The [results for issue #81](https://github.com/OpenHATOS/ECHeeweb/issues/81#issuecomment-7717222946) cover 21 variants in three repetitions on each shell.
+The case IDs and fixture hashes agreed across all nine logs.
+Boa and SpiderMonkey passed all 21 variants in each repetition.
+The d8 shell passed 16 variants. Five negative variants had no reliable error phase.
+The runner reports these five as `fixture_failure`.
+The full baseline remains open.
 
 ### 1.1 Reference runners and records
 
