@@ -16,8 +16,12 @@ Stage 0 is open. The browser uses the Boa fork in `vendor/echeeweb_engine`.
 The shell runner can test a small set of scripts. The feature list is empty.
 The first review found two errors.
 
-- **Reference shell.** The d8 driver uses indirect `eval`. Two tests for global variables gave different results with the driver and with scripts in Node.
-  Run the two tests again on the specified d8 build. See [issue #106](https://github.com/OpenHATOS/ECHeeweb/issues/106).
+- **Reference shell.** [PR #110](https://github.com/OpenHATOS/ECHeeweb/pull/110) corrected [issue #106](https://github.com/OpenHATOS/ECHeeweb/issues/106).
+  The d8 driver runs the prelude and the test as two classic scripts in one realm.
+  The [tests on d8 15.9.128.52](https://github.com/OpenHATOS/ECHeeweb/issues/106#issuecomment-7716000082) failed with indirect `eval` and passed with `d8.file.execute`.
+  The runner checks global variables, lexical declarations and declaration conflicts before it accepts results.
+  If a script check fails, all cases get `fixture_failure`.
+  The shell cannot distinguish a parse error from a runtime exception. Negative cases still get `fixture_failure`.
 - **Browser host.** [PR #108](https://github.com/OpenHATOS/ECHeeweb/pull/108) corrected [issue #107](https://github.com/OpenHATOS/ECHeeweb/issues/107) in `1f3408a`.
   The browser keeps the original error text and runs the promise callback before the next script.
   The [loopback test](https://github.com/OpenHATOS/ECHeeweb/blob/1f3408a/crates/echeeweb/tests/fixtures/checkpoint.html) gave `start-throw-job-next` in ECHeeweb, Chrome 159.0.8154.59 and Firefox 162.0.
