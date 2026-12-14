@@ -10,6 +10,32 @@ The end state includes ECMAScript, the WebAssembly JavaScript interface, and the
 
 ## 1. Characterization tests before the rewrite
 
+### 1.0 Baseline status at `525904b`
+
+Stage 0 is open. The browser uses the Boa fork in `vendor/echeeweb_engine`.
+The shell runner can test a small set of scripts. The feature list is empty.
+Two errors can change the test results.
+
+- **Reference shell.** The d8 driver uses indirect `eval`. Two tests for global variables gave different results with the driver and with scripts in Node.
+  Run the two tests again on the specified d8 build. See [issue #106](https://github.com/OpenHATOS/ECHeeweb/issues/106).
+- **Browser host.** If a script throws an exception, the next script can read a value before a promise callback changes it.
+  Check the exception and the sequence of events in each browser mode. See [issue #107](https://github.com/OpenHATOS/ECHeeweb/issues/107).
+
+Use the [baseline checklist](https://github.com/OpenHATOS/ECHeeweb/issues/75) before work on the parser.
+
+1. Check global declarations and error phases for each shell.
+2. Record the actual shell options and the source of each random seed.
+3. Identify each shell that cannot control the seed.
+4. Count files and test variants separately.
+5. Give the reason for each test exclusion.
+6. Compare typed values and event order across all three runs.
+7. Record the startup time and peak memory use of Boa on the same test system.
+
+Use the [CI report](https://github.com/OpenHATOS/ECHeeweb/issues/84) to show the results for each engine and feature.
+Keep the shell results separate from the browser results.
+At stage 1, run the [browser tests](https://github.com/OpenHATOS/ECHeeweb/issues/82) with Boa before and after the [adapter change](https://github.com/OpenHATOS/ECHeeweb/issues/85).
+Run each test again with Boacam as soon as it can run the script.
+
 ### 1.1 Reference runners and records
 
 1. Pin the ECMAScript edition, Test262 revision, and Web Platform Tests (WPT) revision.
