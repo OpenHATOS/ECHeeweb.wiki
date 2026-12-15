@@ -141,6 +141,29 @@ The module method reports an unsupported operation.
 [Issue #92](https://github.com/OpenHATOS/ECHeeweb/issues/92#issuecomment-7739174039) tracks the first comparison with Boacam.
 [ADR-0013](ADR-0013-Shared-JavaScript-Interface) is a proposal. [ADR-0012](ADR-0012-Boa-For-The-Window-And-Headless-Modes) stays in force.
 
+### Stage 2 parser and scope checks
+
+[PR #117](https://github.com/OpenHATOS/ECHeeweb/pull/117) added the Rust frontend in `f8a1393`.
+Boacam uses Oxc 0.163.0 for tokens, syntax, and static checks.
+The frontend keeps the original UTF-16 units and the source spans.
+It records scopes, declarations, and references.
+It also records legacy call targets for a runtime error.
+The browser still uses Boa.
+
+The [CI run](https://github.com/OpenHATOS/ECHeeweb/actions/runs/49601134855) used Test262 revision `3cd87557820ed0ddc5570f4ce0db09b7dc45e8d9`.
+The feature list selected 24,470 paths and excluded 29,523 paths.
+All 45,776 selected variants passed the syntax check.
+This total includes 3,824 expected syntax errors.
+The [test procedure](https://github.com/OpenHATOS/ECHeeweb/blob/f8a1393/web/src/content/docs/automation/compatibility.md#check-the-boacam-frontend) gives the command and the report format.
+The test does not execute the scripts.
+
+The frontend limits the input to 4,194,304 UTF-16 units and the delimiter depth to 192.
+It also limits work per expression and permits 16 legacy target repairs per input.
+A comment or a literal can reach a limit.
+Check these limits again before the browser uses Boacam for web content.
+[Issue #87](https://github.com/OpenHATOS/ECHeeweb/issues/87) covers the bytecode emitter and verifier.
+Use the original units for literal values and keep the source spans.
+
 ### 1.1 Reference runners and records
 
 1. Pin the ECMAScript edition, Test262 revision, and Web Platform Tests (WPT) revision.
