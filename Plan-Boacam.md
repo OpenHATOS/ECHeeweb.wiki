@@ -155,6 +155,37 @@ Record the page and action at failure, the URL chain, a redacted DOM or accessib
 
 For the initial browser release gate, require a confirmed headed and headless Google results click and Slashdot publisher click on x86-64. Also require the local equivalents on every change. Require a satisfactory result for each site in the live support matrix at a release candidate. Re-run a site when the oracle reports an inconclusive result. Keep Google and Slashdot failures open until the original visible flows pass.
 
+#### Live test status after [#113](https://github.com/OpenHATOS/ECHeeweb/pull/113)
+
+[Issue #83](https://github.com/OpenHATOS/ECHeeweb/issues/83) adds the [live test procedure](https://github.com/OpenHATOS/ECHeeweb/blob/main/web/src/content/docs/automation/compatibility.md#run-the-live-browser-checks).
+The command needs `--live` and an isolated X display.
+The workflow accepts a manual request on the default branch.
+The schedule needs the repository variable `BOACAM_LIVE_ENABLED=true`.
+It permits two runs each month.
+
+Each test uses a new profile.
+The runner records observed hosts, actions, tab counts, script error flags, DOM tag counts and coarse images.
+A report cannot show intermediate redirects between observations.
+The workflow keeps redacted files for five days.
+Only a complete test in all three browsers gives a pass for that mode.
+
+| Site | Chrome and Firefox | ECHeeweb with a window | Headless ECHeeweb |
+| --- | --- | --- | --- |
+| Google | Search challenge in both modes | Unexpected results page | Unexpected results page |
+| Slashdot | No verified publisher article in either mode | No verified article | No verified article |
+| Wikipedia | Both modes passed | Fragment check failed | Fragment check failed |
+| MDN | Both modes passed | Example timeout | Passed |
+| GitHub | Both modes passed | Code control unavailable | Connection lost |
+
+The [three-site test](https://github.com/OpenHATOS/ECHeeweb/pull/113#issuecomment-7721705381) covered Wikipedia, MDN and GitHub.
+Google and Slashdot retain the earlier inconclusive results.
+The [loopback test](https://github.com/OpenHATOS/ECHeeweb/blob/main/xtask/compat/browser/fragment.py) showed the History heading after a scroll of 693 pixels in both modes.
+The reported URL had no fragment.
+The [local test results](https://github.com/OpenHATOS/ECHeeweb/issues/93#issuecomment-7722363774) also show a delay in script navigation.
+A key can cause the test adapter to process an earlier navigation request.
+[Issue #93](https://github.com/OpenHATOS/ECHeeweb/issues/93) still requires browser compatibility evidence.
+[Issue #84](https://github.com/OpenHATOS/ECHeeweb/issues/84) keeps live results separate from deterministic tests.
+
 ## 2. What the reference code shows
 
 The review covers selected source files at the pinned revisions. It does not include a full audit or a build of either reference engine. The first milestone builds or acquires the reference shells and establishes the execution baseline.
