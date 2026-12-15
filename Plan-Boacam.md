@@ -45,6 +45,38 @@ Keep the shell results separate from the browser results.
 At stage 1, run the [browser tests](https://github.com/OpenHATOS/ECHeeweb/issues/82) with Boa before and after the [adapter change](https://github.com/OpenHATOS/ECHeeweb/issues/85).
 Run each test again with Boacam as soon as it can run the script.
 
+### Browser fixture results
+
+[PR #112](https://github.com/OpenHATOS/ECHeeweb/pull/112) added the [browser procedure](https://github.com/OpenHATOS/ECHeeweb/blob/e94683c/web/src/content/docs/automation/compatibility.md#run-the-browser-fixtures) in `e94683c`.
+The [evidence for #82](https://github.com/OpenHATOS/ECHeeweb/issues/82#issuecomment-7718108339) includes input hashes for all six configurations.
+The runner used three repetitions per configuration. All 18 logs passed validation.
+The counts below apply to each repetition.
+
+| Browser | Mode | Pass | Incorrect result | Fixture failure |
+| --- | --- | ---: | ---: | ---: |
+| Chrome for Testing 159.0.8154.59 | Headed and headless | 15 | 0 | 0 |
+| Firefox 162.0 | Headed and headless | 15 | 0 | 0 |
+| ECHeeweb with Boa | Headed and headless | 8 | 7 | 0 |
+
+All runs reported `checkpoint-test` and the DOM sequence `start-throw-job-next` for [#107](https://github.com/OpenHATOS/ECHeeweb/issues/107).
+All browsers passed the HTTPS, layout, form, HTTP redirect, HTML refresh, fallback and current-tab publisher tests.
+The server received the two WPT helper requests in a different order on some Chrome runs.
+Each file arrived once. The logs retain the request order.
+
+ECHeeweb did not give the expected DOM and storage results.
+The new-tab link opened in the same context.
+The window followed the script redirect. Back repeated the redirect.
+Headless mode stopped at the script page.
+The two DOM WPT cases gave no completion report.
+All three WPT cases gave blank images.
+The runner rejects two equal blank images in the HTML test.
+
+Use these cases for the [adapter comparison](https://github.com/OpenHATOS/ECHeeweb/issues/85).
+Keep the differences visible in the [CI report](https://github.com/OpenHATOS/ECHeeweb/issues/84).
+The runner uses a new capture directory for each process.
+For a manual F8 test after a sudden stop, select a new directory.
+Files from the previous capture can stay in `pending`.
+
 ### Compatibility records
 
 [PR #109](https://github.com/OpenHATOS/ECHeeweb/pull/109) added version 2 of the [result format](https://github.com/OpenHATOS/ECHeeweb/blob/main/web/src/content/docs/automation/compatibility.md#version-2-records) in `0c1b91d`.
