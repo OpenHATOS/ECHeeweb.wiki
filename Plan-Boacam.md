@@ -12,7 +12,7 @@ The end state includes ECMAScript, the WebAssembly JavaScript interface, and the
 
 ### 1.0 Baseline status
 
-Stage 0 is open. The browser uses the Boa fork in `vendor/echeeweb_engine`.
+Stage 0 is complete for the selected cases. The browser uses the Boa fork in `vendor/echeeweb_engine`.
 [PR #111](https://github.com/OpenHATOS/ECHeeweb/pull/111) added the [shell suite](https://github.com/OpenHATOS/ECHeeweb/blob/6560336/xtask/compat/shell.toml) in `6560336`.
 The runner accepts tests without feature tags and tests with only the 17 standard tags in the list.
 The report identifies excluded tags and host requirements.
@@ -81,7 +81,8 @@ Files from the previous capture can stay in `pending`.
 
 [PR #109](https://github.com/OpenHATOS/ECHeeweb/pull/109) added version 2 of the [result format](https://github.com/OpenHATOS/ECHeeweb/blob/main/web/src/content/docs/automation/compatibility.md#version-2-records) in `0c1b91d`.
 The validator checks typed values, object identity, error phases, observation hashes and outcome totals.
-The shell reports stages. It does not yet supply a typed observation.
+The shell records the execution stage and a Boolean value for the completion signal.
+This value does not represent the return value of a JavaScript expression.
 
 Boa and SpiderMonkey 162.0 passed the two variants of one Test262 case three times each.
 See the [test procedure](https://github.com/OpenHATOS/ECHeeweb/pull/109) and [input hashes](https://github.com/OpenHATOS/ECHeeweb/issues/80#issuecomment-7714511600).
@@ -99,7 +100,28 @@ The case IDs and fixture hashes agreed across all nine logs.
 Boa and SpiderMonkey passed all 21 variants in each repetition.
 The d8 shell passed 16 variants. Five negative variants had no reliable error phase.
 The runner reports these five as `fixture_failure`.
-The full baseline remains open.
+
+### Stage 0 exit evidence
+
+[PR #115](https://github.com/OpenHATOS/ECHeeweb/pull/115) added the [CI procedure](https://github.com/OpenHATOS/ECHeeweb/blob/f4aec3f/web/src/content/docs/automation/compatibility.md) in `f4aec3f`.
+The [local run](https://github.com/OpenHATOS/ECHeeweb/issues/84#issuecomment-7723093145) gave 459 results in 27 logs.
+The [CI run](https://github.com/OpenHATOS/ECHeeweb/actions/runs/49463784873) gave the same [results for each feature](https://github.com/OpenHATOS/ECHeeweb/issues/84#issuecomment-7723252454).
+CI runs eight configurations and checks three recorded d8 logs.
+Set `ECHEEWEB_D8` to the specified d8 executable to repeat all nine configurations.
+
+Each configuration gave the same results three times.
+The check compares case IDs, typed observations, event order, error phases and input data.
+Two WPT support scripts can arrive in either order because the browser requests them at the same time.
+The logs retain the actual order.
+The five d8 fixture failures and seven browser errors in each mode remain open for comparison.
+These results give no release exception.
+
+The [Boa measurement](https://github.com/OpenHATOS/ECHeeweb/issues/95#issuecomment-7723096606) used three new debug processes on a Ryzen 7 5800X.
+The median time from process start to exit was 7.924332 ms.
+The median peak resident set size was 23,652 KiB.
+Use the same workload and build options for the next comparison.
+The [live site results](https://github.com/OpenHATOS/ECHeeweb/issues/83#issuecomment-7722402152) stay separate from CI.
+[Issue #93](https://github.com/OpenHATOS/ECHeeweb/issues/93) requires new browser evidence before release.
 
 ### 1.1 Reference runners and records
 
