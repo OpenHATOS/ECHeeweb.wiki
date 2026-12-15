@@ -185,6 +185,41 @@ They give no evidence of runtime compatibility.
 [Issue #88](https://github.com/OpenHATOS/ECHeeweb/issues/88) covers the interpreter and heap.
 The browser still uses Boa.
 
+### Stage 3 interpreter and heap
+
+[PR #120](https://github.com/OpenHATOS/ECHeeweb/pull/120) completed [issue #88](https://github.com/OpenHATOS/ECHeeweb/issues/88) in `83a4e83`.
+The Rust interpreter executes verified classic scripts in a separate realm.
+It uses explicit frames for calls, closures, loops and exceptions.
+The collector traces environments, live handles, callback arguments and pending results.
+A callback can return or throw the original argument after a collection.
+Each handle identifies its arena, slot and generation.
+The browser still uses Boa.
+
+The [developer procedure](https://github.com/OpenHATOS/ECHeeweb/blob/83a4e83/web/src/content/docs/automation/compatibility.md#check-the-boacam-interpreter) gives the commands, API and limits.
+The [semantic tests](https://github.com/OpenHATOS/ECHeeweb/blob/83a4e83/crates/echeeweb-js/src/boacam/runtime/tests.rs) compare 53 script results with expected values and Boa.
+Both normal and stress collection passed.
+Two separate checks agree with local V8 and differ from Boa.
+They cover a reference to a later lexical declaration in a loop header and the conversion of a large hexadecimal string.
+Other tests cover cycles, callbacks, invalid handles, nested script tasks and resource limits.
+
+The [CI run](https://github.com/OpenHATOS/ECHeeweb/actions/runs/49634571954) used the Test262 revision from stage 2.
+The [runtime suite](https://github.com/OpenHATOS/ECHeeweb/blob/83a4e83/xtask/src/compat_run/interpreter.rs) selects 25 synchronous scripts with the original assertion files.
+Each script ran in strict and non-strict mode under normal and stress collection.
+All 100 runs passed. The artifact contains `interpreter.tsv`.
+The separate frontend report covers 45,776 variants. It does not measure execution.
+
+A resource limit can interrupt a script after a host call or a change to a variable.
+An [interruption test](https://github.com/OpenHATOS/ECHeeweb/pull/120#issuecomment-7748550661) left a global variable without an initial value.
+A new realm accepted the same declaration.
+For [issue #67](https://github.com/OpenHATOS/ECHeeweb/issues/67) and [host integration](https://github.com/OpenHATOS/ECHeeweb/issues/92), discard the interrupted document realm before a retry.
+Do not assume that the interpreter can reverse a host call.
+Realm limits do not control total browser memory.
+
+These results complete the stage 3 checks for the selected scripts.
+[Issue #89](https://github.com/OpenHATOS/ECHeeweb/issues/89) covers the object model and built-ins.
+The interpreter lacks full property semantics, classes, destructuring, BigInt and regular expressions.
+Async execution, modules and the browser host need separate tests.
+
 ### 1.1 Reference runners and records
 
 1. Pin the ECMAScript edition, Test262 revision, and Web Platform Tests (WPT) revision.
