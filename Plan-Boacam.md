@@ -161,8 +161,29 @@ The frontend limits the input to 4,194,304 UTF-16 units and the delimiter depth 
 It also limits work per expression and permits 16 legacy target repairs per input.
 A comment or a literal can reach a limit.
 Check these limits again before the browser uses Boacam for web content.
-[Issue #87](https://github.com/OpenHATOS/ECHeeweb/issues/87) covers the bytecode emitter and verifier.
-Use the original units for literal values and keep the source spans.
+
+### Stage 2 bytecode and verification
+
+[PR #118](https://github.com/OpenHATOS/ECHeeweb/pull/118) added the compiler and verifier in `0cdfc0f`.
+The compiler keeps the source spans and the original literal units.
+The bytecode has no reference to the parser arena or to a JavaScript heap.
+The entry point is block zero.
+A jump stays in one block.
+A structured operation can use a child block later, for example, for each loop iteration.
+The verifier checks operands, name references, declaration sites, branch targets, stack depths and links between blocks.
+Each path to a program point has the same stack depth.
+The [developer procedure](https://github.com/OpenHATOS/ECHeeweb/blob/0cdfc0f/web/src/content/docs/automation/compatibility.md#inspect-the-bytecode) gives the limits and the unit test command.
+
+The [CI run](https://github.com/OpenHATOS/ECHeeweb/actions/runs/49618607682) used the same Test262 revision and feature list as the parser check.
+The compiler emitted 13,841,344 instructions for 41,952 variants.
+The verifier accepted all these variants.
+The parser rejected all 3,824 expected syntax errors.
+The feature list excluded 29,523 paths.
+The tests include invalid bytecode, stack overflow, invalid control flow and a recoverable compiler depth error.
+These results complete the stage 2 checks.
+They give no evidence of runtime compatibility.
+[Issue #88](https://github.com/OpenHATOS/ECHeeweb/issues/88) covers the interpreter and heap.
+The browser still uses Boa.
 
 ### 1.1 Reference runners and records
 
