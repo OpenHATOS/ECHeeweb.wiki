@@ -16,3 +16,4 @@ Every architecture decision record (ADR), in number order.
 | [ADR-0010](ADR-0010-Vendored-Crates-With-Changes) | Vendor the third-party crates that ECHeeweb must change | superseded by ADR-0011 | Changed copies go in `vendor/` as `echeeweb-<original name>`, with `VENDORED.md` and the original license. |
 | [ADR-0011](ADR-0011-Maintained-Boa-Forks) | Maintain the Boa engine and parser as ECHeeweb forks | accepted | The forks `echeeweb_engine` and `echeeweb_parser` keep the Boa library names. The vendoring rules of ADR-0010 stay. |
 | [ADR-0012](ADR-0012-Boa-For-The-Window-And-Headless-Modes) | Use Boa in the window and in the headless mode | accepted | One script engine for the two modes. Only the window build loads `libxkbcommon` (NX-0010, issue #72). |
+| [ADR-0013](ADR-0013-Shared-JavaScript-Interface) | Use one JavaScript interface for Boa and Boacam | proposed | Keep Boa as the default until the release audit and the cutover decision. |

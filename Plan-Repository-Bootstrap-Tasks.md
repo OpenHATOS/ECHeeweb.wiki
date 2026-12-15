@@ -156,7 +156,7 @@
 `ci.yml`: `on: push: [main]`, `pull_request`, `workflow_dispatch`; `permissions: {}` with `contents: read` per job; concurrency per ref. Jobs:
 - `lint` (ubuntu): `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo xtask native-check`, `cargo xtask native-report --check`.
 - `deny` (ubuntu): `EmbarkStudios/cargo-deny-action` pinned by SHA.
-- `test` (matrix ubuntu-latest, windows-latest, macos-latest): `cargo test --workspace`.
+- `test` runs `cargo test --workspace` on `ubuntu-latest` and `windows-latest` after [PR #116](https://github.com/OpenHATOS/ECHeeweb/pull/116). On macOS, run the command locally.
 - `hatos` (ubuntu): `rustup target add x86_64-unknown-linux-musl`, `cargo build --workspace --exclude xtask --target x86_64-unknown-linux-musl`.
 - Pin every action by full SHA with a version comment, as in Zorva. Use `dtolnay/rust-toolchain` or the `rust-toolchain.toml` file. Set `persist-credentials: false` on checkout.
 

@@ -123,6 +123,24 @@ Use the same workload and build options for the next comparison.
 The [live site results](https://github.com/OpenHATOS/ECHeeweb/issues/83#issuecomment-7722402152) stay separate from CI.
 [Issue #93](https://github.com/OpenHATOS/ECHeeweb/issues/93) requires new browser evidence before release.
 
+### Stage 1 interface and evidence
+
+[PR #116](https://github.com/OpenHATOS/ECHeeweb/pull/116) added the shared realm interface in `6f5cc6e`.
+The window and the headless browser use the same realm constructor.
+The private Boa adapter owns the values and the job queue.
+The realm checks handle ownership and reports typed exceptions.
+A script exception takes priority over a checkpoint error.
+Local debugger hooks can observe the script and the checkpoint.
+
+The [first run](https://github.com/OpenHATOS/ECHeeweb/issues/85#issuecomment-7739144284) and the [adapter run](https://github.com/OpenHATOS/ECHeeweb/issues/85#issuecomment-7739396696) gave the same 90 results.
+The [CI run](https://github.com/OpenHATOS/ECHeeweb/actions/runs/49584300069) also gave the same typed observations and event order.
+The seven known differences in each mode remain.
+The [test procedure](https://github.com/OpenHATOS/ECHeeweb/blob/6f5cc6e/web/src/content/docs/automation/compatibility.md#run-the-browser-fixtures) selects Boa explicitly.
+The fixture build rejects Boacam until it can execute browser scripts.
+The module method reports an unsupported operation.
+[Issue #92](https://github.com/OpenHATOS/ECHeeweb/issues/92#issuecomment-7739174039) tracks the first comparison with Boacam.
+[ADR-0013](ADR-0013-Shared-JavaScript-Interface) is a proposal. [ADR-0012](ADR-0012-Boa-For-The-Window-And-Headless-Modes) stays in force.
+
 ### 1.1 Reference runners and records
 
 1. Pin the ECMAScript edition, Test262 revision, and Web Platform Tests (WPT) revision.

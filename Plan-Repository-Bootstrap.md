@@ -355,8 +355,9 @@ fails if the generated file differs from the committed one.
   --check`, `cargo clippy --workspace --all-targets -- -D warnings`,
   `cargo test --workspace`, `cargo deny check`, `cargo xtask
   native-check`, `cargo xtask native-report` + `git diff --exit-code`.
-  Matrix on Linux, Windows and macOS for build, clippy and test, plus a
-  build of `x86_64-unknown-linux-musl` (the HATOS target). Pin
+  After [PR #116](https://github.com/OpenHATOS/ECHeeweb/pull/116), CI runs the workspace tests on Ubuntu and Windows.
+  On macOS, run `cargo test --workspace` locally.
+  Ubuntu also runs Clippy and builds the HATOS target `x86_64-unknown-linux-musl`. Pin
   third-party actions by SHA, as Zorva does.
 - `deny.toml` license allowlist: MIT, Apache-2.0, Apache-2.0 WITH
   LLVM-exception, BSD-2-Clause, BSD-3-Clause, ISC, Zlib, Unicode-3.0,
