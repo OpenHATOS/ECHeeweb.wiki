@@ -216,9 +216,39 @@ Do not assume that the interpreter can reverse a host call.
 Realm limits do not control total browser memory.
 
 These results complete the stage 3 checks for the selected scripts.
-[Issue #89](https://github.com/OpenHATOS/ECHeeweb/issues/89) covers the object model and built-ins.
-The interpreter lacks full property semantics, classes, destructuring, BigInt and regular expressions.
-Async execution, modules and the browser host need separate tests.
+
+### Stage 4 object model and built-ins
+
+[PR #121](https://github.com/OpenHATOS/ECHeeweb/pull/121) implements [issue #89](https://github.com/OpenHATOS/ECHeeweb/issues/89) in `dddbe17`.
+The Rust interpreter supports property descriptors, prototypes, classes, proxies, collections, typed buffers, regular expressions, Intl and weak references.
+A live function keeps its realm in memory. The collector can release a realm if no live object or active script needs it.
+The browser continues to use Boa.
+
+The [test matrix](https://github.com/OpenHATOS/ECHeeweb/blob/dddbe17/web/src/content/docs/automation/compatibility.md#check-object-and-built-in-behavior) identifies the tests and limits for each group.
+The [audit procedure](https://github.com/OpenHATOS/ECHeeweb/blob/dddbe17/web/src/content/docs/automation/compatibility.md#audit-boacam-coverage-by-built-in) uses 11 artifacts from [one CI workflow](https://github.com/OpenHATOS/ECHeeweb/actions/runs/49892177082).
+Each script has one entry in the totals. A syntax test checks only the source code.
+
+| Test262 directory | Default execution | Syntax only | Proposal only | No script report | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| built-ins | 22,073 | 192 | 0 | 1,638 | 23,903 |
+| intl402 | 3,417 | 0 | 4 | 0 | 3,421 |
+
+The four locale scripts test the `canonical-tz` proposal.
+Two language scripts test the proposed restriction on private elements.
+The [datetime-intl.tsv report](https://github.com/OpenHATOS/ECHeeweb/issues/89#issuecomment-7784324243) uses Test262 `61dc4de40b466df629a796773055b825e7a9e8fe`.
+All other Test262 reports use `3cd87557820ed0ddc5570f4ce0db09b7dc45e8d9`.
+
+ICU4X 2.4.0 supplies Unicode 18.0.0 and CLDR 49.0.0 data. The emoji sequences use Emoji 17.0.
+Intl and Temporal use IANA 2026f zone data.
+Of the 1,638 scripts without a report, 453 supply ranges for a [Rust test](https://github.com/OpenHATOS/ECHeeweb/actions/runs/49892177082/job/153756037110).
+The test checked 3,527 patterns. The two Unicode versions have 90 different property tables.
+[Issue #90](https://github.com/OpenHATOS/ECHeeweb/issues/90) covers 1,172 scripts for async execution and agents.
+[Issue #91](https://github.com/OpenHATOS/ECHeeweb/issues/91) covers 13 module scripts.
+
+[Issue #92](https://github.com/OpenHATOS/ECHeeweb/issues/92) covers browser access and policy checks for dynamic code.
+ECHeeweb passed eight of 15 local browser tests in each mode.
+[Issue #93](https://github.com/OpenHATOS/ECHeeweb/issues/93) requires new browser tests after integration.
+No difference has approval for the [release audit](https://github.com/OpenHATOS/ECHeeweb/issues/96).
 
 ### 1.1 Reference runners and records
 
